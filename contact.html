@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorie Crettex · Contact</title>
+<meta name="description" content="Lorie Crettex designs digital fashion experiences that question how bodies are represented, idealised and reinvented online.">
+<meta property="og:title" content="Lorie Crettex · Portfolio">
+<meta property="og:description" content="Digital fashion, 3D characters & interactive experiences.">
+<meta property="og:image" content="assets/logo-bw.png">
+<link rel="icon" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=33">
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <span class="mono">LORIE CRETTEX</span>
+    <span class="mono loader__count" id="count">000</span>
+  </div>
+  <div class="loader__bar"><i id="bar"></i></div>
+</div>
+
+<div class="cursor" id="cursor"><span class="mono" id="cursorLabel"></span></div>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+
+<!-- HERO : framed stage, corner nav (TS-style) -->
+<div class="topbar">
+  <a href="index.html" class="topbar__logo" aria-label="Lorie Crettex, home"><img src="assets/logo-bw.png" alt="Lorie Crettex"></a>
+  <nav class="topbar__nav mono" aria-label="Main"><a href="index.html">Projects</a><a href="about.html">About</a><a href="contact.html" class="on" aria-current="page">Contact</a></nav>
+  <a href="index.html#lolacrex" class="topbar__avatar" data-cursor="LOLACREX"><img src="assets/avatar-crop.png" alt="Lolacrex character"></a>
+</div>
+
+<footer class="contact contact--page" id="top">
+  <div class="contact__grid">
+    <div class="contact__left">
+      <p class="label mono">[ Contact ]</p>
+      <h2 class="contact__title serif"><span class="g">Let's create</span><br>something weird.</h2>
+      <p class="mono dim contact__kicker">Lolacrex · Runway study · Stay weird.</p>
+      <ul class="contact__list">
+        <li><span class="mono">Email</span><a href="mailto:lolocrettex@gmail.com" data-cursor="MAIL">lolocrettex@gmail.com</a></li>
+        <li><span class="mono">Instagram</span><a href="https://www.instagram.com/lolocret/" target="_blank" rel="noopener" data-cursor="INSTA">@lolocret</a></li>
+        <li><span class="mono">Instagram · art</span><a href="https://www.instagram.com/lolacrex/" target="_blank" rel="noopener" data-cursor="INSTA">@lolacrex</a></li>
+        <li><span class="mono">GitHub</span><a href="https://github.com/lolocret" target="_blank" rel="noopener" data-cursor="GITHUB">lolocret</a></li>
+      </ul>
+    </div>
+    <div class="contact__right">
+      <video src="assets/lola-walk.mp4" poster="assets/lola-walk.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lolacrex character, pink bunny walking"></video>
+    </div>
+  </div>
+  <div class="footer mono dim">
+    <span>© 2026 Lorie Crettex</span><span>HEAD Genève · Master Media Design</span><a href="index.html">Projects ↗</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=33"></script>
+</body>
+</html>

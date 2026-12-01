@@ -19,6 +19,8 @@
     else setTimeout(() => { $('#loader').classList.add('done'); document.body.classList.add('ready'); }, 250);
   };
   const qs = new URLSearchParams(location.search);
+  if (sessionStorage.getItem('lc-seen')) { shown = 1; $('#loader').style.display = 'none'; }
+  try { sessionStorage.setItem('lc-seen', '1'); } catch (e) {}
   if (qs.has('skip')) { shown = 1; $('#loader').style.display = 'none'; }
   tickLoader();
   setTimeout(() => { loaded = imgs.length; }, 6000); // safety
@@ -69,13 +71,13 @@
   /* ---------- Hero : 3D tilt + drag spin ---------- */
   const stage = $('#stage'), vid = $('#stageVideo');
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
-  stage.addEventListener('mousemove', e => {
+  if (stage) stage.addEventListener('mousemove', e => {
     const r = stage.getBoundingClientRect();
     tilt.tx = ((e.clientX - r.left) / r.width - .5) * 2;
     tilt.ty = ((e.clientY - r.top) / r.height - .5) * 2;
   });
-  stage.addEventListener('mouseleave', () => { tilt.tx = tilt.ty = 0; });
-  const depthEls = $$('[data-depth]', stage), copy = $('.hero__copy');
+  if (stage) stage.addEventListener('mouseleave', () => { tilt.tx = tilt.ty = 0; });
+  const depthEls = stage ? $$('[data-depth]', stage) : [], copy = $('.hero__copy');
 
   /* clock */
 
@@ -98,7 +100,7 @@
   const words = $$('.reveal-words').map(el => ({ el, ws: $$('.w', el) }));
 
   /* ---------- Index hover preview ---------- */
-  const prev = $('#indexPreview'), prevImg = $('img', prev);
+  const prev = $('#indexPreview'), prevImg = prev && $('img', prev);
   const ppos = { x: 0, y: 0 };
   $$('#indexList a').forEach(a => {
     a.addEventListener('mouseenter', () => { prevImg.src = a.dataset.img; prev.classList.add('on'); });
@@ -106,7 +108,7 @@
   });
 
   /* ---------- Reveal on view ---------- */
-  $$('.project__intro, .cols, .duo, .trio, .stats, .transform, .links, .manifesto .label, .index__head, .manifesto .big, .devices, .facts, .film, .mc-grid img, .lola-hd').forEach(el => el.classList.add('rv'));
+  $$('.project__intro, .cols, .duo, .trio, .stats, .transform, .links, .manifesto .label, .index__head, .manifesto .big, .devices, .facts, .film, .mc-grid img, .lola-hd, .about-grid, .page-head').forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
@@ -178,18 +180,18 @@
     cpos.x = lerp(cpos.x, mouse.x, .2); cpos.y = lerp(cpos.y, mouse.y, .2);
     cur.style.transform = `translate(${cpos.x}px,${cpos.y}px) translate(-50%,-50%)`;
     ppos.x = lerp(ppos.x, mouse.x, .12); ppos.y = lerp(ppos.y, mouse.y, .12);
-    prev.style.left = ppos.x + 'px'; prev.style.top = ppos.y + 'px';
+    if (prev) { prev.style.left = ppos.x + 'px'; prev.style.top = ppos.y + 'px'; }
 
     // hero
     tilt.x = lerp(tilt.x, tilt.tx, .06); tilt.y = lerp(tilt.y, tilt.ty, .06);
     const heroK = clamp(scrollY / vh);
-    vid.style.transform = `translate3d(${-tilt.x * 14}px,${-tilt.y * 10 + heroK * 80}px,0) scale(${1 + heroK * .08})`;
+    if (vid) vid.style.transform = `translate3d(${-tilt.x * 14}px,${-tilt.y * 10 + heroK * 80}px,0) scale(${1 + heroK * .08})`;
     depthEls.forEach(el => {
       const d = parseFloat(el.dataset.depth);
       const base = el.classList.contains('logo') ? 'translateX(-50%)' : 'translate(-50%,-50%)';
       el.style.transform = `${base} translate3d(${tilt.x * d * 40}px,${tilt.y * d * 25 + heroK * d * -200}px,0)`;
     });
-    copy.style.transform = `translate3d(${tilt.x * -8}px,${heroK * -60}px,0)`; copy.style.opacity = 1 - heroK * 1.2;
+    if (copy) { copy.style.transform = `translate3d(${tilt.x * -8}px,${heroK * -60}px,0)`; copy.style.opacity = 1 - heroK * 1.2; }
 
     // words
     words.forEach(({ el, ws }) => {

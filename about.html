@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorie Crettex · About</title>
+<meta name="description" content="Lorie Crettex designs digital fashion experiences that question how bodies are represented, idealised and reinvented online.">
+<meta property="og:title" content="Lorie Crettex · Portfolio">
+<meta property="og:description" content="Digital fashion, 3D characters & interactive experiences.">
+<meta property="og:image" content="assets/logo-bw.png">
+<link rel="icon" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=33">
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <span class="mono">LORIE CRETTEX</span>
+    <span class="mono loader__count" id="count">000</span>
+  </div>
+  <div class="loader__bar"><i id="bar"></i></div>
+</div>
+
+<div class="cursor" id="cursor"><span class="mono" id="cursorLabel"></span></div>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+
+<!-- HERO : framed stage, corner nav (TS-style) -->
+<div class="topbar">
+  <a href="index.html" class="topbar__logo" aria-label="Lorie Crettex, home"><img src="assets/logo-bw.png" alt="Lorie Crettex"></a>
+  <nav class="topbar__nav mono" aria-label="Main"><a href="index.html">Projects</a><a href="about.html" class="on" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+  <a href="index.html#lolacrex" class="topbar__avatar" data-cursor="LOLACREX"><img src="assets/avatar-crop.png" alt="Lolacrex character"></a>
+</div>
+
+<header class="page-head" id="top">
+  <p class="label mono">[ About ]</p>
+  <h1 class="serif page-head__title"><span class="g">Hey, I'm</span> Lorie Crettex.</h1>
+  <p class="page-head__lead">Media designer based in Switzerland, between interactive design, 3D and fashion.</p>
+</header>
+
+<section class="manifesto dark" id="about">
+  <p class="label mono">[ 01 · Manifesto ]</p>
+  <h2 class="big reveal-words">I design <em>digital fashion</em> experiences that question how <em>bodies</em> are <em>represented</em>, <em>idealised</em> and <em>reinvented online</em>.</h2>
+</section>
+
+<section class="about-grid">
+  <div class="about-portrait"><img src="assets/lola-black-hd.jpg" alt="Lolacrex, my 3D alter ego" loading="lazy"><p class="mono dim">Lolacrex · my 3D alter ego</p></div>
+  <div class="about-info">
+    <p class="label mono">[ 02 · Path ]</p>
+    <ul class="about-list">
+      <li><span class="mono">Now</span><b>Master Media Design · HEAD Genève</b></li>
+      <li><span class="mono">2027</span><b>Exchange · LASALLE College of the Arts</b></li>
+      <li><span class="mono">2026</span><b>Bachelor Media Engineering · HEIG-VD (COMEM)</b></li>
+      <li><span class="mono">Thesis</span><b>Print launch strategy for L'ABBEYE, Paris</b></li>
+    </ul>
+    <p class="label mono">[ 03 · Skills ]</p>
+    <ul class="about-tags mono">
+      <li>3D / CGI</li><li>Character design</li><li>AI imagery</li><li>Digital illustration</li><li>Painting</li>
+      <li>Three.js</li><li>Vue.js</li><li>Laravel</li><li>JavaScript</li><li>Figma</li>
+      <li>Shopify</li><li>WooCommerce</li><li>SEO</li><li>Brand &amp; community</li>
+      <li>Modelling</li><li>Styling</li>
+    </ul>
+  </div>
+</section>
+
+<section class="manifesto dark">
+  <p class="label mono">[ 04 · Next ]</p>
+  <h2 class="big reveal-words">My background is in <em>media engineering</em> and <em>interactive design</em>. I can build platforms, avatars and immersive experiences.</h2>
+  <h2 class="big reveal-words">What I want to <em>strengthen</em> now is the <em>fashion</em> side: how images, <em>brands</em> and communities are built, and how media can <em>question</em> the way <em>bodies</em> are shown.</h2>
+</section>
+
+<div class="marquee mono" aria-hidden="true"><div>DIGITAL FASHION ✦ 3D / CGI ✦ AVATARS ✦ INTERACTIVE DESIGN ✦ STAY WEIRD ✦ DIGITAL FASHION ✦ 3D / CGI ✦ AVATARS ✦ INTERACTIVE DESIGN ✦ STAY WEIRD ✦&nbsp;</div></div>
+
+<footer class="minifoot">
+  <a href="contact.html" class="minifoot__cta serif" data-cursor="HELLO"><span class="g">Let's create</span> something weird. <span class="arrow">↗</span></a>
+  <div class="footer mono dim"><span>© 2026 Lorie Crettex</span><span>HEAD Genève · Master Media Design</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=33"></script>
+</body>
+</html>
