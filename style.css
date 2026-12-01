@@ -593,3 +593,6 @@ body.ready .dock{transform:translate(-50%,0)}
   .phones__track{transform:none!important;gap:14px}
   .phones__track img{height:62vh;scroll-snap-align:start;scroll-margin-left:16px;border-radius:28px}
 }
+/* RM$ demo: phone and sound button centred together */
+.demo__video{display:flex;flex-direction:column;align-items:center}
+.demo__video .demo__sound{position:static;margin:22px auto 0}
