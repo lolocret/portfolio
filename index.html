@@ -32,17 +32,18 @@
 <!-- HERO : framed stage, corner nav (TS-style) -->
 <header class="hero" id="top">
   <div class="stage" id="stage">
-    <div class="stage__glow"></div>
-    <nav class="corner tl mono"><a href="#work" data-cursor="WORK">Work</a></nav>
+        <nav class="corner tl mono"><a href="#work" data-cursor="WORK">Work</a></nav>
     <div class="corner tc"><a href="#top" class="sigil" aria-label="Home"><img src="assets/avatar.png" alt=""></a></div>
     <nav class="corner tr mono"><a href="#lab" data-cursor="LAB">Lab</a></nav>
     <nav class="corner bl mono"><a href="#about" data-cursor="ABOUT">About</a></nav>
     <div class="corner bc mono">Exchange Portfolio · 2027</div>
     <nav class="corner br mono"><a href="#contact" data-cursor="CONTACT">Contact</a></nav>
 
-    <img class="island" src="assets/island.png" alt="" data-depth="-0.4">
-    <div class="avatar" id="avatar" data-cursor="DRAG">
-      <img src="assets/avatar.png" alt="Lolacrex — 3D character by Lorie Crettex">
+    <div class="stage__video" id="stageVideo">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg">
+        <source src="assets/hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
     </div>
     <img class="logo" src="assets/logo.png" alt="Lorie Crettex" data-depth="0.6">
 

@@ -61,27 +61,20 @@
       p.y -= (0.15 + p.z * 0.5) + vel * p.z * 0.6;
       if (p.y < 0) p.y += H; if (p.y > H) p.y -= H;
       const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 0.001 + p.x));
-      ctx.fillStyle = p.z > .85 ? `rgba(242,167,180,${0.5 * tw})` : `rgba(245,245,247,${0.35 * p.z * tw})`;
+      ctx.fillStyle = p.z > .85 ? `rgba(228,138,155,${0.45 * tw})` : `rgba(29,29,31,${0.18 * p.z * tw})`;
       ctx.fillRect(p.x, p.y, p.s * 2, p.s * 2);
     }
   };
 
   /* ---------- Hero : 3D tilt + drag spin ---------- */
-  const stage = $('#stage'), avatar = $('#avatar');
+  const stage = $('#stage'), vid = $('#stageVideo');
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
-  let spin = 0, spinV = 0, dragging = false, lastX = 0;
   stage.addEventListener('mousemove', e => {
     const r = stage.getBoundingClientRect();
     tilt.tx = ((e.clientX - r.left) / r.width - .5) * 2;
     tilt.ty = ((e.clientY - r.top) / r.height - .5) * 2;
   });
   stage.addEventListener('mouseleave', () => { tilt.tx = tilt.ty = 0; });
-  const down = x => { dragging = true; lastX = x; };
-  const move = x => { if (!dragging) return; spinV = (x - lastX) * 0.6; spin += spinV; lastX = x; };
-  avatar.addEventListener('pointerdown', e => { down(e.clientX); avatar.setPointerCapture(e.pointerId); });
-  avatar.addEventListener('pointermove', e => move(e.clientX));
-  avatar.addEventListener('pointerup', () => dragging = false);
-  avatar.style.touchAction = 'pan-y';
   const depthEls = $$('[data-depth]', stage);
 
   /* clock */
@@ -149,9 +142,8 @@
 
     // hero
     tilt.x = lerp(tilt.x, tilt.tx, .06); tilt.y = lerp(tilt.y, tilt.ty, .06);
-    if (!dragging) { spinV *= 0.95; spin += spinV; spin = lerp(spin, 0, 0.02); }
     const heroK = clamp(scrollY / vh);
-    avatar.style.transform = `translate(-50%,-52%) translate3d(${tilt.x * 18}px,${tilt.y * 12 - heroK * 120}px,0) rotateY(${tilt.x * 22 + spin}deg) rotateX(${-tilt.y * 14}deg) scale(${1 - heroK * .25})`;
+    vid.style.transform = `translate3d(${-tilt.x * 14}px,${-tilt.y * 10 + heroK * 80}px,0) scale(${1 + heroK * .08})`;
     depthEls.forEach(el => {
       const d = parseFloat(el.dataset.depth);
       const base = el.classList.contains('logo') ? 'translateX(-50%)' : 'translate(-50%,-50%)';
