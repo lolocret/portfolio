@@ -427,3 +427,31 @@ body.ready .dock{transform:translate(-50%,0)}
 @media (max-width:800px){.mc-grid{columns:1}}
 .contact__kicker{margin:-3vh 0 5vh}
 .contact__right video{height:min(88vh,880px)}
+/* ===== Realistic iPhone (thin black titanium) ===== */
+.iphone{padding:1.3%!important;border-radius:16.5% / 7.8%!important;
+  background:linear-gradient(135deg,#3b3b3d 0%,#121213 18%,#060607 50%,#1c1c1e 82%,#3a3a3c 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 3px #050505,0 0 0 1px #000,0 30px 60px -18px rgba(0,0,0,.45),0 10px 20px -10px rgba(0,0,0,.3)!important}
+.iphone::before{content:"";position:absolute;left:50%;top:2.4%;width:28%;height:3.3%;transform:translateX(-50%);background:#000;border-radius:999px;z-index:3;display:block!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.iphone__screen{border-radius:14.2% / 6.6%!important;overflow:hidden;background:#fff;position:relative;z-index:1}
+.ib{position:absolute;width:1.6%;min-width:3px;background:linear-gradient(90deg,#2a2a2c,#4a4a4c 50%,#1a1a1c);border-radius:2px;z-index:0}
+.ib--a{left:-1.3%;top:16%;height:3.2%}
+.ib--v1{left:-1.3%;top:23%;height:6.4%}
+.ib--v2{left:-1.3%;top:31.5%;height:6.4%}
+.ib--p{right:-1.3%;top:25%;height:10%}
+.iphone--solo{padding:12px!important;border-radius:62px!important}
+.iphone--solo .iphone__screen{border-radius:50px!important}
+.iphone--solo::before{top:20px;width:30%;height:30px}
+.iphone--solo .ib{width:4px}.iphone--solo .ib--a,.iphone--solo .ib--v1,.iphone--solo .ib--v2{left:-4px}.iphone--solo .ib--p{right:-4px}
+/* ===== Space black MacBook ===== */
+.mac__screen{background:#050505!important;border-radius:20px 20px 6px 6px!important;padding:1.8% 1.8% 2.6%!important;position:relative;
+  box-shadow:0 0 0 1.5px #2a2a2c,inset 0 0 0 1px rgba(255,255,255,.06),0 50px 100px -40px rgba(0,0,0,.5)!important}
+.mac__notch{position:absolute;left:50%;top:0;width:11%;height:2.4%;transform:translateX(-50%);background:#050505;border-radius:0 0 8px 8px;z-index:3}
+.mac__bar{background:#1c1c1e!important;border-radius:8px 8px 0 0}
+.mac__bar span{background:#2c2c2e!important;color:#8e8e93!important}
+.mac__base{background:linear-gradient(180deg,#3a3a3c 0%,#1c1c1e 45%,#0b0b0c 100%)!important;height:16px;border-radius:2px 2px 24px 24px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 30px 40px -20px rgba(0,0,0,.45)!important}
+.mac__base::before{background:#0b0b0c!important;height:6px!important}
+.iphones{display:flex;justify-content:center;gap:4vw;padding:2vh 0 10vh}
+.iphones .iphone{position:relative;right:auto;bottom:auto;width:min(300px,38vw)}
+.iphone--solo::before{display:none!important}
