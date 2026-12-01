@@ -75,11 +75,9 @@
     tilt.ty = ((e.clientY - r.top) / r.height - .5) * 2;
   });
   stage.addEventListener('mouseleave', () => { tilt.tx = tilt.ty = 0; });
-  const depthEls = $$('[data-depth]', stage);
+  const depthEls = $$('[data-depth]', stage), copy = $('.hero__copy');
 
   /* clock */
-  const clock = $('#clock');
-  setInterval(() => { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Zurich' }) + ' CET'; }, 1000);
 
   /* ---------- Word reveal ---------- */
   $$('.reveal-words').forEach(el => {
@@ -127,7 +125,7 @@
 
   /* ---------- Scroll-driven ---------- */
   const zooms = $$('.zoom');
-  const lineup = $('#lineup'), lineImgs = lineup ? $$('img', lineup) : [];
+  const lineup = $('#lineup'), lineImgs = lineup ? [...lineup.children] : [];
   const phones = $('#phones'), track = $('.phones__track');
 
   const frame = t => {
@@ -149,7 +147,7 @@
       const base = el.classList.contains('logo') ? 'translateX(-50%)' : 'translate(-50%,-50%)';
       el.style.transform = `${base} translate3d(${tilt.x * d * 40}px,${tilt.y * d * 25 + heroK * d * -200}px,0)`;
     });
-    stage.style.opacity = 1 - heroK * .6;
+    copy.style.transform = `translate3d(${tilt.x * -8}px,${heroK * -60}px,0)`; copy.style.opacity = 1 - heroK * 1.2;
 
     // words
     words.forEach(({ el, ws }) => {

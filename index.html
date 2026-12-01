@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,6 +25,9 @@
   <div class="loader__bar"><i id="bar"></i></div>
 </div>
 
+<nav class="dock" aria-label="Main">
+  <a href="#top" data-cursor="HOME">Home</a><a href="#work" data-cursor="WORK">Projects</a><a href="#contact" data-cursor="HELLO">Contact</a>
+</nav>
 <div class="cursor" id="cursor"><span class="mono" id="cursorLabel"></span></div>
 <canvas id="bg"></canvas>
 <div class="grain"></div>
@@ -32,31 +35,32 @@
 <!-- HERO : framed stage, corner nav (TS-style) -->
 <header class="hero" id="top">
   <div class="stage" id="stage">
-        <nav class="corner tl mono"><a href="#work" data-cursor="WORK">Work</a></nav>
-    <div class="corner tc"><a href="#top" class="sigil" aria-label="Home"><img src="assets/avatar.png" alt=""></a></div>
-    <nav class="corner tr mono"><a href="#lab" data-cursor="LAB">Lab</a></nav>
-    <nav class="corner bl mono"><a href="#about" data-cursor="ABOUT">About</a></nav>
-    <div class="corner bc mono">Exchange Portfolio · 2027</div>
-    <nav class="corner br mono"><a href="#contact" data-cursor="CONTACT">Contact</a></nav>
-
     <div class="stage__video" id="stageVideo">
       <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg">
         <source src="assets/hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
         <source src="assets/hero.mp4" type="video/mp4">
       </video>
     </div>
-    <img class="logo" src="assets/logo.png" alt="Lorie Crettex" data-depth="0.6">
-
-    <div class="hud mono">
-      <span>LAT 46.20 · LON 6.14</span>
-      <span id="clock">--:--:--</span>
+    <div class="topbar">
+      <a href="#top" class="topbar__logo" aria-label="Lorie Crettex — home"><img src="assets/logo.png" alt="Lorie Crettex"></a>
+      <nav class="topbar__nav mono">
+        <a href="#work" data-cursor="WORK">Work</a><a href="#lab" data-cursor="LAB">Lab</a><a href="#about" data-cursor="ABOUT">About</a><a href="#contact" data-cursor="CONTACT">Contact</a>
+      </nav>
+      <a href="#lolacrex" class="topbar__avatar" data-cursor="LOLACREX"><img src="assets/avatar.png" alt="Lolacrex character"></a>
     </div>
-  </div>
-  <div class="hero__name">
-    <h1 class="mono">LORIE CRETTEX</h1>
-    <p class="mono dim">Digital fashion · 3D / CGI · Interactive design — HEAD–Genève</p>
+    <div class="hero__copy">
+      <h1 class="serif"><span class="g">Hey, I'm</span> Lorie Crettex <span class="g">a</span><br>Media Designer<br><span class="g">Living in</span> Switzerland</h1>
+      <p class="hero__sub">As a third-year Media Engineering student, I love creating digital worlds where design, technology, and emotion meet.</p>
+      <a href="#contact" class="pill" data-cursor="HELLO">Get In Touch Today <span>↗</span></a>
+    </div>
+    <div class="scrollcue mono">Scroll</div>
   </div>
 </header>
+
+<section class="runway" aria-label="Lolacrex runway">
+  <video src="assets/lola-walk.mp4" poster="assets/lola-walk.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Lolacrex character walking like on a runway"></video>
+  <p class="runway__label mono">Lolacrex — Runway study<b>Stay weird.</b></p>
+</section>
 
 <!-- MANIFESTO -->
 <section class="manifesto" id="about">
@@ -72,7 +76,7 @@
   </div>
   <ol class="index__list mono" id="indexList">
     <li><a href="#abbeye" data-img="assets/abbeye-1.jpg"><span>01</span><b>L'ABBEYE</b><i>Fashion strategy · Thesis</i><em>↗</em></a></li>
-    <li><a href="#lolacrex" data-img="assets/lola-2.png"><span>02</span><b>LOLACREX</b><i>3D / AI / Painting</i><em>↗</em></a></li>
+    <li><a href="#lolacrex" data-img="assets/lola-2.jpg"><span>02</span><b>LOLACREX</b><i>3D / AI / Painting</i><em>↗</em></a></li>
     <li><a href="#rms" data-img="assets/rms-phone-4.jpg"><span>03</span><b>RM$ SUPPLY DROP</b><i>3D retail prototype</i><em>↗</em></a></li>
     <li><a href="#pixel" data-img="assets/pixel-1.jpg"><span>04</span><b>PIXELPRINCESS</b><i>E-commerce · Brand</i><em>↗</em></a></li>
     <li><a href="#glass" data-img="assets/glass-1.jpg"><span>05</span><b>HOUSE OF GLASS</b><i>Immersive · Data privacy</i><em>↗</em></a></li>
@@ -114,9 +118,8 @@
     <p class="lead">Hybrid aesthetics between <b>beauty, distortion and digital identity</b>. I grew up more inspired by Monster High than Barbie — figures that felt strange, powerful and beautifully flawed.</p>
   </div>
   <div class="lineup" id="lineup">
-    <img src="assets/lola-1.png" alt="Lolacrex character — ivory" data-depth="0.25" loading="lazy">
-    <img src="assets/lola-2.png" alt="Lolacrex character — pink bunny" data-depth="-0.15" loading="lazy">
-    <img src="assets/lola-3.png" alt="Lolacrex character — green creature" data-depth="0.35" loading="lazy">
+    <img src="assets/lola-1.jpg" alt="Lolacrex character — ivory" data-depth="0.25" loading="lazy">
+    <video class="lv lv--hair" src="assets/lola-hair.mp4" poster="assets/lola-hair.jpg" autoplay muted loop playsinline preload="metadata" data-depth="0.35" aria-label="Lolacrex character — green creature running a hand through her hair"></video>
   </div>
   <div class="cols">
     <div><p class="label mono">Approach</p><p>A hybrid process: AI-generated imagery reinterpreted by hand — redrawn and reshaped into more personal, expressive forms. Informed by my painting practice, where the body is a recurring subject, it embraces imperfection and distortion as creative tools.</p></div>
