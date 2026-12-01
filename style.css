@@ -467,3 +467,4 @@ body.ready .dock{transform:translate(-50%,0)}
 .shoots-intro{padding:18vh 6vw 12vh!important}
 .shoots-intro .big{margin-bottom:0}
 #cangussu{border-top:0}
+.topbar__avatar img{width:auto!important;height:clamp(57px,5.1vw,80px)!important;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.18))}
