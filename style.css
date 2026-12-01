@@ -561,3 +561,7 @@ body.ready .dock{transform:translate(-50%,0)}
   .other__grid{gap:40px}
   .links.mono{flex-wrap:wrap;gap:12px}
 }
+/* hover preview: round, inside the cursor */
+.index__preview{width:190px!important;height:190px;aspect-ratio:1!important;border-radius:50%!important;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 20px 50px -10px rgba(0,0,0,.6)}
+.index__preview img{object-fit:cover;object-position:center 30%}
+@media (hover:none){.index__preview{display:none}}

@@ -103,7 +103,7 @@
   const prev = $('#indexPreview'), prevImg = prev && $('img', prev);
   const ppos = { x: 0, y: 0 };
   $$('#indexList a').forEach(a => {
-    a.addEventListener('mouseenter', () => { prevImg.src = a.dataset.img; prev.classList.add('on'); });
+    a.addEventListener('mouseenter', () => { if (!a.dataset.img) return; prevImg.src = a.dataset.img; prev.classList.add('on'); });
     a.addEventListener('mouseleave', () => prev.classList.remove('on'));
   });
 
@@ -179,7 +179,7 @@
     // cursor
     cpos.x = lerp(cpos.x, mouse.x, .2); cpos.y = lerp(cpos.y, mouse.y, .2);
     cur.style.transform = `translate(${cpos.x}px,${cpos.y}px) translate(-50%,-50%)`;
-    ppos.x = lerp(ppos.x, mouse.x, .12); ppos.y = lerp(ppos.y, mouse.y, .12);
+    ppos.x = lerp(ppos.x, mouse.x, .35); ppos.y = lerp(ppos.y, mouse.y, .35);
     if (prev) { prev.style.left = ppos.x + 'px'; prev.style.top = ppos.y + 'px'; }
 
     // hero
