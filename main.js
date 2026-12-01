@@ -6,13 +6,16 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Loader ---------- */
-  const imgs = $$('img').filter(i => i.loading !== 'lazy');
+  // first visit: load every image during the loader so nothing pops in later
+  const firstVisit = !sessionStorage.getItem('lc-seen') && !new URLSearchParams(location.search).has('skip');
+  if (firstVisit) $$('img').forEach(i => { i.loading = 'eager'; });
+  const imgs = firstVisit ? $$('img') : $$('img').filter(i => i.loading !== 'lazy');
   let loaded = 0, shown = 0;
   const target = () => imgs.length ? loaded / imgs.length : 1;
   imgs.forEach(i => (i.complete ? loaded++ : (i.onload = i.onerror = () => loaded++)));
   const count = $('#count'), bar = $('#bar');
   const tickLoader = () => {
-    shown = Math.min(1, shown + Math.max(0.004, (target() - shown) * 0.08));
+    shown = Math.min(target(), shown + Math.max(0.004, (target() - shown) * 0.08));
     count.textContent = String(Math.round(shown * 100)).padStart(3, '0');
     bar.style.width = shown * 100 + '%';
     if (shown < 1) requestAnimationFrame(tickLoader);
@@ -23,7 +26,7 @@
   try { sessionStorage.setItem('lc-seen', '1'); } catch (e) {}
   if (qs.has('skip')) { shown = 1; $('#loader').style.display = 'none'; }
   tickLoader();
-  setTimeout(() => { loaded = imgs.length; }, 6000); // safety
+  setTimeout(() => { loaded = imgs.length; }, 12000); // safety on slow connections
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
