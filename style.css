@@ -235,3 +235,30 @@ body.ready .dock{transform:translate(-50%,0)}
 .lineup .lv--hair{height:min(70vh,46vw)}
 .stage__video video{transform:scale(1.45);opacity:.32;filter:brightness(1.52) saturate(.65)}
 @media (max-width:800px){.stage__video video{transform:scale(1.25)}}
+
+/* PixelPrincess case study */
+.pp-hero{display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:5vw;align-items:center;padding:0 4px 10vh}
+.pp-hero__mascot{width:100%;mix-blend-mode:multiply;animation:float 6s ease-in-out infinite}
+.pp-hero__facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.pp-hero__facts div{padding:22px 4px;border-bottom:1px solid var(--line)}
+.pp-hero__facts div:nth-child(odd){padding-right:24px}
+.pp-hero__facts span{display:block;color:var(--dim);margin-bottom:8px}
+.pp-hero__facts b{font-family:var(--sans);font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.02em;text-transform:none;color:var(--fg)}
+.pp-pages{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:1.4vw;align-items:start;padding:2vh 0 10vh}
+.scrollshot>div{height:min(72vh,680px);overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.3);background:#1b0f2b}
+.scrollshot img{width:100%;transition:transform 6s cubic-bezier(.45,0,.2,1)}
+.scrollshot:hover img{transform:translateY(calc(-100% + min(72vh,680px)))}
+.pp-pages figcaption{margin-top:14px}
+.pp-art img{width:100%;border-radius:18px;aspect-ratio:1;object-fit:cover}
+.pp-chapters{padding:0 4px 10vh}
+.pp-chapters ol{list-style:none;display:flex;flex-wrap:wrap;gap:10px;counter-reset:c}
+.pp-chapters li{counter-increment:c;padding:12px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,color .3s}
+.pp-chapters li::before{content:counter(c,decimal-leading-zero) "  ";color:var(--pink)}
+.pp-chapters li:hover{background:#d99a9c;color:#fff}.pp-chapters li:hover::before{color:#fff}
+.pp-social{grid-template-columns:1fr 1fr 1fr;margin-bottom:1.4vw}
+.pp-social img{aspect-ratio:16/10}
+@media (max-width:800px){
+  .pp-hero{grid-template-columns:1fr}.pp-hero__mascot{width:60vw;margin:0 auto}
+  .pp-hero__facts{grid-template-columns:1fr}
+  .pp-pages{grid-template-columns:1fr}.pp-social{grid-template-columns:1fr}
+}
