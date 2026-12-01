@@ -461,3 +461,4 @@ body.ready .dock{transform:translate(-50%,0)}
 .clips{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}
 .clips video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block;background:#111}
 @media (max-width:800px){.clips{grid-template-columns:1fr}}
+.lb-grid{columns:3}@media (max-width:800px){.lb-grid{columns:2}}
