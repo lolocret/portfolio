@@ -123,6 +123,18 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
+  /* ---------- RM$ demo video ---------- */
+  const demo = $('#rmsDemo'), snd = $('#rmsSound'), steps = $$('.demo__steps li');
+  if (demo) {
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? demo.play().catch(() => {}) : demo.pause()), { threshold: .3 }).observe(demo);
+    snd.addEventListener('click', () => { demo.muted = !demo.muted; snd.textContent = demo.muted ? 'Sound off' : 'Sound on'; snd.classList.toggle('on', !demo.muted); if (demo.paused) demo.play(); });
+    demo.addEventListener('timeupdate', () => {
+      const t = demo.currentTime, marks = [0, 2.5, 5, 8.5, 13.5, 18.5];
+      let k = 0; marks.forEach((m, i) => { if (t >= m) k = i; });
+      steps.forEach((li, i) => li.classList.toggle('on', i <= k));
+    });
+  }
+
   /* ---------- Scroll-driven ---------- */
   const zooms = $$('.zoom');
   const lineup = $('#lineup'), lineImgs = lineup ? [...lineup.children] : [];
