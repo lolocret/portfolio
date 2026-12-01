@@ -565,3 +565,21 @@ body.ready .dock{transform:translate(-50%,0)}
 .index__preview{width:190px!important;height:190px;aspect-ratio:1!important;border-radius:50%!important;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 20px 50px -10px rgba(0,0,0,.6)}
 .index__preview img{object-fit:cover;object-position:center 30%}
 @media (hover:none){.index__preview{display:none}}
+/* mobile: no ball, dropdown menu */
+.topbar__burger{display:none}
+@media (max-width:800px){
+  .stage__ferro{display:none}
+  .hero__copy{top:50%!important;transform:translateY(-50%)}
+  .topbar{align-items:center}
+  .topbar__burger{display:flex;flex-direction:column;justify-content:center;gap:6px;margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;cursor:pointer;pointer-events:auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,0,.35)}
+  .topbar__burger span{display:block;width:18px;height:1.5px;background:#111;margin:0 auto;transition:transform .3s}
+  .menu-open .topbar__burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
+  .menu-open .topbar__burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .topbar__nav{display:flex!important;position:absolute;top:calc(100% + 6px);right:12px;flex-direction:column;align-items:stretch;gap:4px;padding:8px!important;border-radius:24px!important;min-width:200px;
+    opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .25s,transform .25s}
+  .menu-open .topbar__nav{opacity:1;transform:none;pointer-events:auto}
+  .topbar__nav a{padding:14px 18px!important;font-size:12px!important;letter-spacing:.14em!important;text-align:left}
+}
+@media (max-width:800px){.stage{height:auto!important;min-height:0!important;padding:150px 0 70px}.hero__copy{position:relative!important;top:auto!important;transform:none!important;left:auto!important;right:auto!important;margin:0 6vw!important}}
+.topbar__avatar img{animation:none!important}

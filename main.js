@@ -99,11 +99,19 @@
   });
   const words = $$('.reveal-words').map(el => ({ el, ws: $$('.w', el) }));
 
+  /* ---------- Mobile menu ---------- */
+  const burger = $('.topbar__burger'), topbar = $('.topbar');
+  if (burger) {
+    const setMenu = open => { topbar.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    burger.addEventListener('click', () => setMenu(!topbar.classList.contains('menu-open')));
+    $$('.topbar__nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  }
+
   /* ---------- Index hover preview ---------- */
   const prev = $('#indexPreview'), prevImg = prev && $('img', prev);
   const ppos = { x: 0, y: 0 };
   $$('#indexList a').forEach(a => {
-    a.addEventListener('mouseenter', () => { if (!a.dataset.img) return; prevImg.src = a.dataset.img; prev.classList.add('on'); });
+    a.addEventListener('mouseenter', () => { if (!a.dataset.img) return; prevImg.src = a.dataset.img; prevImg.style.objectPosition = a.dataset.pos || ''; prev.classList.add('on'); });
     a.addEventListener('mouseleave', () => prev.classList.remove('on'));
   });
 

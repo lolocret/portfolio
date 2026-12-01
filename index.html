@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 
@@ -32,7 +32,8 @@
 <!-- HERO : framed stage, corner nav (TS-style) -->
 <div class="topbar">
   <a href="index.html" class="topbar__logo" aria-label="Lorie Crettex, home"><img src="assets/logo-bw.png" alt="Lorie Crettex"></a>
-  <nav class="topbar__nav mono" aria-label="Main"><a href="index.html" class="on" aria-current="page">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <button class="topbar__burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="topbar__nav mono" id="mainNav" aria-label="Main"><a href="index.html" class="on" aria-current="page">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
   <a href="index.html#lolacrex" class="topbar__avatar" data-cursor="LOLACREX"><img src="assets/avatar-crop.png" alt="Lolacrex character"></a>
 </div>
 
@@ -40,7 +41,7 @@
   <div class="stage" id="stage">
     <div id="hero-ferro" class="stage__ferro"></div>
     <script src="assets/ferrofluid.js?v=5"></script>
-    <script>Ferrofluid.mount(document.getElementById('hero-ferro'), { background: '#ffffff', shiftX: () => innerWidth > 800 ? -0.23 : 0, shiftY: () => innerWidth > 800 ? 0 : -0.2 });</script>
+    <script>if (innerWidth > 800) Ferrofluid.mount(document.getElementById('hero-ferro'), { background: '#ffffff', shiftX: () => innerWidth > 800 ? -0.23 : 0, shiftY: () => innerWidth > 800 ? 0 : -0.2 });</script>
 
     <div class="hero__copy">
       <h1 class="serif"><span class="g">Hey, I'm</span> Lorie Crettex <span class="g">a</span><br>Media Designer<br><span class="g">Living in</span> Switzerland</h1>
@@ -58,13 +59,13 @@
   </div>
   <ol class="index__list mono" id="indexList">
     <li><a href="#abbeye" data-img="assets/abbeye-1.jpg"><span>01</span><b>L'ABBEYE</b><i>Fashion strategy · Thesis</i><em>↗</em></a></li>
-    <li><a href="#rms" data-img="assets/rms-phone-4.jpg"><span>02</span><b>RM$ SUPPLY DROP</b><i>3D retail prototype</i><em>↗</em></a></li>
+    <li><a href="#rms" data-img="assets/rms-avatar.jpg?v=2"><span>02</span><b>RM$ SUPPLY DROP</b><i>3D retail prototype</i><em>↗</em></a></li>
     <li><a href="#lolacrex" data-img="assets/lola-bunny-hd.jpg"><span>03</span><b>LOLACREX</b><i>3D / AI / Painting</i><em>↗</em></a></li>
     <li><a href="#lab" data-img="assets/research-1.jpg"><span>04</span><b>CREATIVE RESEARCH</b><i>3D · CGI · Watch</i><em>↗</em></a></li>
     <li><a href="#other" data-img="assets/glass-2.jpg"><span>05</span><b>OTHER WORK</b><i>PixelPrincess · House of Glass · Elios</i><em>↗</em></a></li>
     <li><a href="#cangussu" data-img="assets/mc1-012.jpg"><span>06</span><b>MAISON CANGUSSU</b><i>Model · SS24 campaign</i><em>↗</em></a></li>
     <li><a href="#jrc" data-img="assets/mc-01.jpg"><span>07</span><b>JOEL RAPHAEL CAMPBELL</b><i>ECAL · Model</i><em>↗</em></a></li>
-    <li><a href="#aiyla" data-img="assets/lbp-18.jpg"><span>08</span><b>AIYLA, LOST AND BLEEDING</b><i>Music video · Styling &amp; model</i><em>↗</em></a></li>
+    <li><a href="#aiyla" data-img="assets/lbp-15.jpg"><span>08</span><b>AIYLA, LOST AND BLEEDING</b><i>Music video · Outfit selection &amp; model</i><em>↗</em></a></li>
   </ol>
   <div class="index__preview" id="indexPreview"><img alt=""></div>
 </section>
@@ -192,7 +193,7 @@
 <!-- MAISON CANGUSSU -->
 <section class="manifesto dark shoots-intro">
   <p class="label mono">[ In front of the camera ]</p>
-  <h2 class="big">Fashion is where I want to go. So I <em>stepped into it</em>, modelling, styling and pitching ideas on <em>shoots</em> and a <em>music video</em>.</h2>
+  <h2 class="big">Fashion is where I want to go. So I <em>stepped into it</em>, modelling, choosing outfits and pitching ideas on <em>shoots</em> and a <em>music video</em>.</h2>
 </section>
 
 <section class="project" id="cangussu">
@@ -232,9 +233,9 @@
 <!-- AIYLA -->
 <section class="project" id="aiyla">
   <div class="project__intro">
-    <p class="label mono">[ 08 ] Music video · Styling &amp; model</p>
+    <p class="label mono">[ 08 ] Music video · Outfit selection &amp; model</p>
     <h3 class="title">LOST AND<br>BLEEDING</h3>
-    <p class="lead">Music video for Aiyla's pop single. I did the <b>outfits</b> and was a <b>model</b>.</p>
+    <p class="lead">Music video for Aiyla's pop single. I helped <b>choose the outfits</b> and was a <b>model</b>.</p>
   </div>
   <div class="film">
     <video id="lbMain" class="has-sound" src="assets/lb-4.mp4" poster="assets/lb-4.jpg" muted loop playsinline preload="metadata" aria-label="Aiyla, Lost and Bleeding, castle scene"></video>
@@ -254,7 +255,7 @@
     <img src="assets/lbp-16.jpg" alt="Lost and Bleeding, on set" loading="lazy">
     <img src="assets/lbp-18.jpg" alt="Lost and Bleeding, on set" loading="lazy">
   </div>
-  <p class="mono dim credits">Artist, Aiyla · Single, Lost and Bleeding · Released 25.10.2024 · My role, outfits &amp; model</p>
+  <p class="mono dim credits">Artist, Aiyla · Single, Lost and Bleeding · Released 25.10.2024 · My role, outfit selection &amp; model</p>
 </section>
 
 <footer class="minifoot">
@@ -263,6 +264,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=34"></script>
+<script src="main.js?v=36"></script>
 </body>
 </html>

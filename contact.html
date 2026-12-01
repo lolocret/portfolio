@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 
@@ -32,7 +32,8 @@
 <!-- HERO : framed stage, corner nav (TS-style) -->
 <div class="topbar">
   <a href="index.html" class="topbar__logo" aria-label="Lorie Crettex, home"><img src="assets/logo-bw.png" alt="Lorie Crettex"></a>
-  <nav class="topbar__nav mono" aria-label="Main"><a href="index.html">Projects</a><a href="about.html">About</a><a href="contact.html" class="on" aria-current="page">Contact</a></nav>
+  <button class="topbar__burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="topbar__nav mono" id="mainNav" aria-label="Main"><a href="index.html">Projects</a><a href="about.html">About</a><a href="contact.html" class="on" aria-current="page">Contact</a></nav>
   <a href="index.html#lolacrex" class="topbar__avatar" data-cursor="LOLACREX"><img src="assets/avatar-crop.png" alt="Lolacrex character"></a>
 </div>
 
@@ -59,6 +60,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="main.js?v=33"></script>
+<script src="main.js?v=36"></script>
 </body>
 </html>
