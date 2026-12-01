@@ -531,3 +531,12 @@ body.ready .dock{transform:translate(-50%,0)}
 .index.dark .index__list i,.index.dark .label,.index.dark .dim{color:#86868b}
 .index.dark .index__list:hover a{color:#48484a}
 .index.dark .index__list a:hover{color:#fff}
+#cangussu .mc-grid{columns:3}
+/* shoots: clean uniform grids */
+#cangussu .mc-grid,#jrc .mc-grid,#aiyla .lb-grid{columns:auto;display:grid;gap:1.2vw}
+#cangussu .mc-grid{grid-template-columns:repeat(3,1fr)}
+#jrc .mc-grid{grid-template-columns:repeat(4,1fr)}
+#aiyla .lb-grid{grid-template-columns:repeat(5,1fr)}
+#cangussu .mc-grid img,#jrc .mc-grid img,#aiyla .lb-grid img{width:100%;height:auto!important;aspect-ratio:2/3!important;object-fit:cover;margin:0;display:block}
+@media (max-width:800px){#cangussu .mc-grid,#jrc .mc-grid,#aiyla .lb-grid{grid-template-columns:1fr 1fr}}
+#jrc .mc-grid img[src*="mc-07"]{object-position:12% 50%}
