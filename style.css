@@ -310,3 +310,7 @@ body.ready .dock{transform:translate(-50%,0)}
 .hero__sub{font-size:clamp(15px,1.33vw,17px);max-width:350px}
 .stage__video video{opacity:.27}
 .hero__copy{top:22%}
+/* logos fixed on the page, like Framer */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:140;pointer-events:none}
+.topbar a{pointer-events:auto}
+.topbar__logo img,.topbar__avatar img{filter:drop-shadow(0 4px 12px rgba(0,0,0,.08))}
