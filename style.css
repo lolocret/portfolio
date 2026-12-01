@@ -456,3 +456,4 @@ body.ready .dock{transform:translate(-50%,0)}
 .iphones .iphone{position:relative;right:auto;bottom:auto;width:min(300px,38vw)}
 .iphone--solo::before{display:none!important}
 .mc-label{margin:8vh 4px 3vh}
+.credits{padding:4vh 4px 0}
