@@ -507,3 +507,7 @@ body.ready .dock{transform:translate(-50%,0)}
 .other__links a{text-decoration:none;border-bottom:1px solid currentColor}
 .mc-grid:not(.lb-grid){columns:2}
 @media (max-width:800px){.other__grid{grid-template-columns:1fr}}
+/* keep low-res screenshots small */
+.other__grid{max-width:980px}
+.other__card img{aspect-ratio:16/10}
+#lab .trio{max-width:980px;margin-left:auto;margin-right:auto}
