@@ -463,3 +463,7 @@ body.ready .dock{transform:translate(-50%,0)}
 @media (max-width:800px){.clips{grid-template-columns:1fr}}
 .lb-grid{columns:3}@media (max-width:800px){.lb-grid{columns:2}}
 .topbar__logo img{width:clamp(96px,8.5vw,128px)!important;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 24px -10px rgba(0,0,0,.45)!important;filter:none!important}
+.topbar__logo img{border-radius:0!important;box-shadow:none!important;width:clamp(100px,9vw,140px)!important;filter:drop-shadow(0 0 10px rgba(255,255,255,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.18))!important}
+.shoots-intro{padding:18vh 6vw 12vh!important}
+.shoots-intro .big{margin-bottom:0}
+#cangussu{border-top:0}
