@@ -46,6 +46,16 @@ vec3 env(vec3 r){
   c+=vec3(.75)*smoothstep(.92,.985,dot(r,normalize(vec3(1.,-.15,.6))))*.9;
   return c;
 }
+vec3 chrome(vec3 r){
+  float y=r.y;
+  vec3 c=mix(vec3(.30),vec3(1.),smoothstep(-.05,.85,y));
+  c=mix(vec3(.025),c,smoothstep(-.22,.02,y));
+  c+=vec3(.22)*smoothstep(-.35,-1.,y);
+  c+=vec3(1.4)*smoothstep(.9,.975,dot(r,normalize(vec3(-1.,.35,.5))));
+  c+=vec3(.9)*smoothstep(.92,.985,dot(r,normalize(vec3(1.,-.15,.6))));
+  c+=vec3(.6)*smoothstep(.8,.99,dot(r,normalize(vec3(.2,.1,1.))));
+  return c;
+}
 void main(){
   vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y;
   vec3 ro=vec3(0.,0.,3.2),rd=normalize(vec3(uv,-1.8));
@@ -61,7 +71,7 @@ void main(){
   if(hit){
     vec3 p=ro+rd*t,n=nrm(p),r=reflect(rd,n);
     float f=.05+.95*pow(1.-max(dot(n,-rd),0.),5.);
-    col=vec3(.006)+env(r)*f*1.15+vec3(.02)*max(n.y,0.);
+    col=chrome(r)*(.78+.22*f); // chrome: mirror reflection of a studio environment
   }
   o=vec4(pow(col,vec3(1./2.2)),1.);
 }`;
