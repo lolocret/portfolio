@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorie Crettex — Digital Fashion & Interactive Design</title>
+<meta name="description" content="Lorie Crettex designs digital fashion experiences that question how bodies are represented, idealised and reinvented online.">
+<meta property="og:title" content="Lorie Crettex — Portfolio">
+<meta property="og:description" content="Digital fashion, 3D characters & interactive experiences.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <span class="mono">LORIE CRETTEX</span>
+    <span class="mono loader__count" id="count">000</span>
+  </div>
+  <div class="loader__bar"><i id="bar"></i></div>
+</div>
+
+<div class="cursor" id="cursor"><span class="mono" id="cursorLabel"></span></div>
+<canvas id="bg"></canvas>
+<div class="grain"></div>
+
+<!-- HERO : framed stage, corner nav (TS-style) -->
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="stage__glow"></div>
+    <nav class="corner tl mono"><a href="#work" data-cursor="WORK">Work</a></nav>
+    <div class="corner tc"><a href="#top" class="sigil" aria-label="Home"><img src="assets/avatar.png" alt=""></a></div>
+    <nav class="corner tr mono"><a href="#lab" data-cursor="LAB">Lab</a></nav>
+    <nav class="corner bl mono"><a href="#about" data-cursor="ABOUT">About</a></nav>
+    <div class="corner bc mono">Exchange Portfolio · 2027</div>
+    <nav class="corner br mono"><a href="#contact" data-cursor="CONTACT">Contact</a></nav>
+
+    <img class="island" src="assets/island.png" alt="" data-depth="-0.4">
+    <div class="avatar" id="avatar" data-cursor="DRAG">
+      <img src="assets/avatar.png" alt="Lolacrex — 3D character by Lorie Crettex">
+    </div>
+    <img class="logo" src="assets/logo.png" alt="Lorie Crettex" data-depth="0.6">
+
+    <div class="hud mono">
+      <span>LAT 46.20 · LON 6.14</span>
+      <span id="clock">--:--:--</span>
+    </div>
+  </div>
+  <div class="hero__name">
+    <h1 class="mono">LORIE CRETTEX</h1>
+    <p class="mono dim">Digital fashion · 3D / CGI · Interactive design — HEAD–Genève</p>
+  </div>
+</header>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="about">
+  <p class="label mono">[ 00 — Manifesto ]</p>
+  <h2 class="big reveal-words">I design <em>digital fashion</em> experiences that question how <em>bodies</em> are <em>represented</em>, <em>idealised</em> and <em>reinvented online</em>.</h2>
+</section>
+
+<!-- INDEX -->
+<section class="index" id="work">
+  <div class="index__head">
+    <p class="label mono">[ 01 — Selected Work ]</p>
+    <p class="mono dim">07 projects</p>
+  </div>
+  <ol class="index__list mono" id="indexList">
+    <li><a href="#abbeye" data-img="assets/abbeye-1.jpg"><span>01</span><b>L'ABBEYE</b><i>Fashion strategy · Thesis</i><em>↗</em></a></li>
+    <li><a href="#lolacrex" data-img="assets/lola-2.png"><span>02</span><b>LOLACREX</b><i>3D / AI / Painting</i><em>↗</em></a></li>
+    <li><a href="#rms" data-img="assets/rms-phone-4.jpg"><span>03</span><b>RM$ SUPPLY DROP</b><i>3D retail prototype</i><em>↗</em></a></li>
+    <li><a href="#pixel" data-img="assets/pixel-1.jpg"><span>04</span><b>PIXELPRINCESS</b><i>E-commerce · Brand</i><em>↗</em></a></li>
+    <li><a href="#glass" data-img="assets/glass-1.jpg"><span>05</span><b>HOUSE OF GLASS</b><i>Immersive · Data privacy</i><em>↗</em></a></li>
+    <li><a href="#elios" data-img="assets/elios-1.jpg"><span>06</span><b>ELIOS</b><i>Interactive narrative</i><em>↗</em></a></li>
+    <li><a href="#lab" data-img="assets/research-1.jpg"><span>07</span><b>CREATIVE RESEARCH</b><i>3D · CGI · Watch</i><em>↗</em></a></li>
+  </ol>
+  <div class="index__preview" id="indexPreview"><img alt=""></div>
+</section>
+
+<!-- 01 L'ABBEYE -->
+<section class="project" id="abbeye">
+  <div class="project__intro">
+    <p class="label mono">[ 01 ] Fashion platform · Bachelor thesis</p>
+    <h3 class="title">L'ABBEYE</h3>
+    <p class="lead">An avant-garde independent fashion platform with a community of <b>188k followers</b>. My thesis defines the launch strategy for its first printed magazine — a collector's object with no sales history, no marketing budget and a financing gap of about 60k €.</p>
+  </div>
+  <div class="zoom"><div class="zoom__frame"><img src="assets/abbeye-1.jpg" alt="L'Abbeye magazine product page" loading="lazy"></div></div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>A pre-sale model on a proprietary Shopify landing page instead of a crowdfunding platform, to protect the luxury image of the brand; a three-scenario business model; and a build-in-public campaign that turned the audience from spectators into accomplices.</p></div>
+    <div><p class="label mono">Outcome</p><p>The pre-sale turned the digital community into real buyers. The thesis validates the mechanism and states what remains open, such as long-term economic viability.</p></div>
+  </div>
+  <div class="stats mono">
+    <div><b data-count="388">0</b><span>orders</span></div>
+    <div><b data-count="38.4" data-suffix="k €">0</b><span>in sales</span></div>
+    <div><b data-count="13.9" data-suffix="k">0</b><span>visits · year one</span></div>
+    <div><b data-count="2.8" data-suffix="%">0</b><span>conversion</span></div>
+  </div>
+  <div class="duo duo--tall">
+    <img src="assets/abbeye-2.jpg" alt="L'Abbeye landing — Join the First Chapter" loading="lazy">
+    <img src="assets/abbeye-3.jpg" alt="L'Abbeye editions" loading="lazy">
+  </div>
+</section>
+
+<!-- 02 LOLACREX -->
+<section class="project project--lola" id="lolacrex">
+  <div class="project__intro">
+    <p class="label mono">[ 02 ] Experimental visual practice</p>
+    <h3 class="title">LOLACREX</h3>
+    <p class="lead">Hybrid aesthetics between <b>beauty, distortion and digital identity</b>. I grew up more inspired by Monster High than Barbie — figures that felt strange, powerful and beautifully flawed.</p>
+  </div>
+  <div class="lineup" id="lineup">
+    <img src="assets/lola-1.png" alt="Lolacrex character — ivory" data-depth="0.25" loading="lazy">
+    <img src="assets/lola-2.png" alt="Lolacrex character — pink bunny" data-depth="-0.15" loading="lazy">
+    <img src="assets/lola-3.png" alt="Lolacrex character — green creature" data-depth="0.35" loading="lazy">
+  </div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>A hybrid process: AI-generated imagery reinterpreted by hand — redrawn and reshaped into more personal, expressive forms. Informed by my painting practice, where the body is a recurring subject, it embraces imperfection and distortion as creative tools.</p></div>
+    <div><p class="label mono">Outcome</p><p>Magazines shaped idealised female figures; the internet once offered intimate corners where marginalised identities could exist raw and real. Those spaces are harder to find beneath algorithms — yet authenticity survives in artworks that dare to stay weird.</p></div>
+  </div>
+  <div class="transform">
+    <figure><img src="assets/lola-painting.jpg" alt="Painting by Lorie Crettex" loading="lazy"><figcaption class="mono dim">Painting · inspired by @dead_seagull_</figcaption></figure>
+    <span class="arrow mono">→</span>
+    <figure><img src="assets/avatar.png" alt="3D translation of the painting" loading="lazy"><figcaption class="mono dim">3D reinterpretation</figcaption></figure>
+  </div>
+  <p class="tools mono">Tools — AI tools · Digital illustration · Image processing · Painting</p>
+</section>
+
+<!-- 03 RM$ -->
+<section class="project" id="rms">
+  <div class="project__intro">
+    <p class="label mono">[ 03 ] Digital retail · Built in one week</p>
+    <h3 class="title">RM$ SUPPLY DROP</h3>
+    <p class="lead">A phone-format retail experiment. Browse a fashion drop and try garments on a <b>rotating 3D avatar</b> — shopping as a playful, embodied experience.</p>
+  </div>
+  <div class="phones" id="phones">
+    <div class="phones__track">
+      <img src="assets/rms-phone-4.jpg" alt="" loading="lazy"><img src="assets/rms-phone-3.jpg" alt="" loading="lazy"><img src="assets/rms-phone-6.jpg" alt="" loading="lazy"><img src="assets/rms-phone-0.jpg" alt="" loading="lazy"><img src="assets/rms-phone-9.jpg" alt="" loading="lazy"><img src="assets/rms-phone-5.jpg" alt="" loading="lazy"><img src="assets/rms-phone-8.jpg" alt="" loading="lazy"><img src="assets/rms-phone-7.jpg" alt="" loading="lazy"><img src="assets/rms-phone-2.jpg" alt="" loading="lazy">
+    </div>
+  </div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>A static mobile prototype in HTML, CSS and JavaScript: 3D garment models fitted on female and male avatars, a runway presentation, and a shared basket that simulates other shoppers.</p></div>
+    <div><p class="label mono">Outcome</p><p>How fashion retail can move from catalogue to experience — where the body becomes the interface and the brand universe is something you step into.</p></div>
+  </div>
+  <div class="links mono"><a class="btn" href="https://lolocret.github.io/marierohana/" target="_blank" rel="noopener" data-cursor="OPEN">Launch prototype ↗</a></div>
+</section>
+
+<!-- 04 PIXELPRINCESS -->
+<section class="project" id="pixel">
+  <div class="project__intro">
+    <p class="label mono">[ 04 ] E-commerce · with Jasmine Degirmenci</p>
+    <h3 class="title">PIXELPRINCESS</h3>
+    <p class="lead">An e-commerce platform dedicated to the <b>feminine side of gaming</b> — a place where girls who love video games find products that truly reflect their world: stylish, creative and fun.</p>
+  </div>
+  <div class="zoom"><div class="zoom__frame"><img src="assets/pixel-1.jpg" alt="PixelPrincess homepage" loading="lazy"></div></div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>A store that gives women their own space in the gaming universe: customised products and unique items from our own brand, plus a blog to share ideas, trends and inspiration with the community.</p></div>
+    <div><p class="label mono">Outcome</p><p>Gaming isn't for one type of player — it's a world where everyone belongs. A place made by and for girls who play, create and express themselves freely.</p></div>
+  </div>
+  <div class="duo">
+    <img src="assets/pixel-2.jpg" alt="PixelPrincess playlist" loading="lazy">
+    <img src="assets/pixel-3.jpg" alt="PixelPrincess products" loading="lazy">
+  </div>
+  <div class="links mono"><span class="tools">Tools — WordPress</span><a class="btn" href="https://www.youtube.com/watch?v=Hn0yG39R410&t=25s" target="_blank" rel="noopener" data-cursor="PLAY">Watch video ↗</a></div>
+</section>
+
+<!-- 05 HOUSE OF GLASS -->
+<section class="project" id="glass">
+  <div class="project__intro">
+    <p class="label mono">[ 05 ] Immersive experience · Digital privacy</p>
+    <h3 class="title">HOUSE OF GLASS</h3>
+    <p class="lead">You stand inside a <b>fully transparent house</b>. Each room embodies an aspect of data exposure — social media, tracking, surveillance, loss of control. Privacy is no longer hidden, but exposed.</p>
+  </div>
+  <div class="zoom"><div class="zoom__frame"><img src="assets/glass-2.jpg" alt="House of Glass — 3D environment" loading="lazy"></div></div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>Interactive storytelling and spatial exploration. Guided by a virtual assistant, users discover progressively — understanding privacy through interaction, perception and emotional engagement rather than raw information.</p></div>
+    <div><p class="label mono">Outcome</p><p>A complex, invisible topic becomes personal and reflective, highlighting the tension between convenience and control — design as a medium for awareness.</p></div>
+  </div>
+  <div class="duo">
+    <img src="assets/glass-1.jpg" alt="" loading="lazy">
+    <img src="assets/glass-3.jpg" alt="" loading="lazy">
+  </div>
+  <div class="links mono"><span class="tools">Tools — D3.js · JavaScript · JSON · Figma</span><a class="btn" href="https://www.youtube.com/watch?v=ek3JR2w9WQU" target="_blank" rel="noopener" data-cursor="PLAY">Watch video ↗</a><a class="btn btn--ghost" href="https://github.com/lolocret/House-of-Glass" target="_blank" rel="noopener" data-cursor="CODE">GitHub ↗</a></div>
+</section>
+
+<!-- 06 ELIOS -->
+<section class="project" id="elios">
+  <div class="project__intro">
+    <p class="label mono">[ 06 ] Interactive narrative</p>
+    <h3 class="title">ELIOS</h3>
+    <p class="lead">A story you shape through your choices. Conceived as a <b>mirror</b>, where every decision reflects your own perceptions, emotions and inner conflicts.</p>
+  </div>
+  <div class="zoom"><div class="zoom__frame"><img src="assets/elios-1.jpg" alt="Elios — opening screen" loading="lazy"></div></div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>A web application combining narrative design and system-based interaction. Branching paths shape the progression and meaning of the story; interface, animation and pacing turn reading into an active experience.</p></div>
+    <div><p class="label mono">Outcome</p><p>Storytelling becomes an immersive and reflective process — interactive design creating emotionally engaging experiences beyond traditional formats.</p></div>
+  </div>
+  <div class="duo">
+    <img src="assets/elios-2.jpg" alt="" loading="lazy">
+    <img src="assets/elios-3.jpg" alt="" loading="lazy">
+  </div>
+  <div class="links mono"><span class="tools">Tools — Vue.js · Laravel · Tailwind · REST API</span><a class="btn" href="https://www.youtube.com/watch?v=qmxGg1ngnOQ" target="_blank" rel="noopener" data-cursor="PLAY">Watch video ↗</a><a class="btn btn--ghost" href="https://github.com/lolocret/Elios" target="_blank" rel="noopener" data-cursor="CODE">GitHub ↗</a></div>
+</section>
+
+<!-- 07 LAB -->
+<section class="project" id="lab">
+  <div class="project__intro">
+    <p class="label mono">[ 07 ] Creative research · Lab</p>
+    <h3 class="title">CREATIVE<br>RESEARCH</h3>
+    <p class="lead">An ongoing research process on <b>3D, CGI, character design and digital fashion</b> — a personal "listening system" across ArtStation, Behance, Instagram, 80 Level, The Fabricant and design publications.</p>
+  </div>
+  <div class="trio">
+    <img src="assets/research-1.jpg" alt="" loading="lazy">
+    <img src="assets/research-2.jpg" alt="" loading="lazy">
+    <img src="assets/research-3.jpg" alt="" loading="lazy">
+  </div>
+  <div class="cols">
+    <div><p class="label mono">Approach</p><p>Not automated — guided by intuition and selection. I explore, filter and keep only what resonates with my visual language. AI is an exploration tool, used with a critical and selective eye.</p></div>
+    <div><p class="label mono">Outcome</p><p>A system that keeps me connected to emerging practices while developing a singular visual and conceptual approach.</p></div>
+  </div>
+  <div class="links mono"><span class="tools">Tools — Hugo · GitHub</span><a class="btn" href="https://lolocret.github.io/site/" target="_blank" rel="noopener" data-cursor="OPEN">Visit the lab ↗</a></div>
+</section>
+
+<!-- STATEMENTS -->
+<section class="manifesto">
+  <p class="label mono">[ 08 — Background ]</p>
+  <h2 class="big reveal-words">My background is in <em>media engineering</em> and <em>interactive design</em>. I can build platforms, avatars and immersive experiences.</h2>
+  <h2 class="big reveal-words">What I want to <em>strengthen</em> now is the <em>fashion</em> side — how images, <em>brands</em> and communities are built, and how media can <em>question</em> the way <em>bodies</em> are shown.</h2>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee mono" aria-hidden="true"><div>DIGITAL FASHION ✦ 3D / CGI ✦ AVATARS ✦ INTERACTIVE DESIGN ✦ STAY WEIRD ✦ DIGITAL FASHION ✦ 3D / CGI ✦ AVATARS ✦ INTERACTIVE DESIGN ✦ STAY WEIRD ✦&nbsp;</div></div>
+
+<!-- CONTACT -->
+<footer class="contact" id="contact">
+  <img class="contact__logo" src="assets/logo.png" alt="Lorie Crettex">
+  <p class="label mono">[ Contact ]</p>
+  <div class="contact__links mono">
+    <a href="https://github.com/lolocret" target="_blank" rel="noopener" data-cursor="GITHUB">GitHub ↗</a>
+    <a href="https://lolocret.github.io/site/" target="_blank" rel="noopener" data-cursor="LAB">Lab ↗</a>
+  </div>
+  <div class="footer mono dim">
+    <span>© 2026 Lorie Crettex</span><span>HEAD – Genève · Master Media Design</span><a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
