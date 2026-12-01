@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 
@@ -39,8 +39,8 @@
 <header class="hero" id="top">
   <div class="stage" id="stage">
     <div id="hero-ferro" class="stage__ferro"></div>
-    <script src="assets/ferrofluid.js?v=4"></script>
-    <script>Ferrofluid.mount(document.getElementById('hero-ferro'), { background: '#ffffff', shiftX: () => innerWidth > 800 ? -0.23 : 0 });</script>
+    <script src="assets/ferrofluid.js?v=5"></script>
+    <script>Ferrofluid.mount(document.getElementById('hero-ferro'), { background: '#ffffff', shiftX: () => innerWidth > 800 ? -0.23 : 0, shiftY: () => innerWidth > 800 ? 0 : -0.2 });</script>
 
     <div class="hero__copy">
       <h1 class="serif"><span class="g">Hey, I'm</span> Lorie Crettex <span class="g">a</span><br>Media Designer<br><span class="g">Living in</span> Switzerland</h1>
@@ -195,7 +195,7 @@
   <h2 class="big">Fashion is where I want to go. So I <em>stepped into it</em>, modelling, styling and pitching ideas on <em>shoots</em> and a <em>music video</em>.</h2>
 </section>
 
-<section class="project dark" id="cangussu">
+<section class="project" id="cangussu">
   <div class="project__intro">
     <p class="label mono">[ 06 ] Fashion · Model &amp; creative input</p>
     <h3 class="title">MAISON<br>CANGUSSU</h3>
@@ -214,7 +214,7 @@
 </section>
 
 <!-- JOEL RAPHAEL CAMPBELL -->
-<section class="project" id="jrc">
+<section class="project dark" id="jrc">
   <div class="project__intro">
     <p class="label mono">[ 07 ] Fashion · Model · ECAL, Lausanne</p>
     <h3 class="title">JOEL RAPHAEL<br>CAMPBELL</h3>
@@ -230,7 +230,7 @@
 </section>
 
 <!-- AIYLA -->
-<section class="project dark" id="aiyla">
+<section class="project" id="aiyla">
   <div class="project__intro">
     <p class="label mono">[ 08 ] Music video · Styling &amp; model</p>
     <h3 class="title">LOST AND<br>BLEEDING</h3>

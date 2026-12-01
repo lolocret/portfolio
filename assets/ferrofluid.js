@@ -3,7 +3,7 @@
  * Usage :  <div id="hero" style="height:100vh"></div>
  *          <script src="ferrofluid.js"></script>
  *          <script>Ferrofluid.mount(document.getElementById('hero'));</script>
- * Options : { background:'#a7a7a7', onField:(f)=>{}, shiftX:0 (fraction of width, or a function) }   Renvoie { destroy() }.
+ * Options : { background:'#a7a7a7', onField:(f)=>{}, shiftX:0, shiftY:0 (fractions of width/height, or functions) }   Renvoie { destroy() }.
  * Aucune dépendance (WebGL2).
  */
 (function(){
@@ -11,7 +11,7 @@ const VS=`#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FS=`#version 300 es
 precision highp float;
-uniform vec2 uRes;uniform float uTime;uniform float uShift;uniform vec3 uMag;uniform float uStr;uniform vec3 uBg;
+uniform vec2 uRes;uniform float uTime;uniform float uShift;uniform float uShiftY;uniform vec3 uMag;uniform float uStr;uniform vec3 uBg;
 out vec4 o;
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 float cone(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(ra,rb,h);}
@@ -57,7 +57,7 @@ vec3 chrome(vec3 r){
   return c;
 }
 void main(){
-  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y;uv.x-=uShift;
+  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y;uv.x-=uShift;uv.y-=uShiftY;
   vec3 ro=vec3(0.,0.,3.2),rd=normalize(vec3(uv,-1.8));
   float t=0.,md=1e3;bool hit=false;
   for(int i=0;i<140;i++){
@@ -76,8 +76,8 @@ void main(){
   o=vec4(pow(col,vec3(1./2.2)),1.);
 }`;
 function mount(el,opts){
-  opts=Object.assign({background:'#a7a7a7',onField:null,shiftX:0},opts||{});
-  const shiftOf=()=>typeof opts.shiftX==='function'?opts.shiftX():opts.shiftX;
+  opts=Object.assign({background:'#a7a7a7',onField:null,shiftX:0,shiftY:0},opts||{});
+  const val=v=>typeof v==='function'?v():v;const shiftOf=()=>val(opts.shiftX),shiftYOf=()=>val(opts.shiftY);
   const cv=document.createElement('canvas');
   cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
   if(getComputedStyle(el).position==='static')el.style.position='relative';
@@ -91,7 +91,7 @@ function mount(el,opts){
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U={};['uRes','uTime','uMag','uStr','uBg','uShift'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const U={};['uRes','uTime','uMag','uStr','uBg','uShift','uShiftY'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   const hex=opts.background.replace('#','');const bg=[0,2,4].map(i=>Math.pow(parseInt(hex.substr(i,2),16)/255,2.2));
   let W=1,H=1;
   const resize=()=>{const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
@@ -100,7 +100,7 @@ function mount(el,opts){
   let mx=0,my=0,inside=false,down=false,auto=true;const mag=[0,.9,.3];let str=0;
   const toWorld=(u,v)=>{const len=Math.hypot(u,v,1.8),rz=-1.8/len,t=(0.3-3.2)/rz;return [u/len*t,v/len*t,.3];};
   const onMove=e=>{const r=el.getBoundingClientRect();
-    mx=((e.clientX-r.left)*2-r.width)/r.height-shiftOf()*2*r.width/r.height;my=-((e.clientY-r.top)*2-r.height)/r.height;
+    mx=((e.clientX-r.left)*2-r.width)/r.height-shiftOf()*2*r.width/r.height;my=-((e.clientY-r.top)*2-r.height)/r.height-shiftYOf()*2;
     inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;auto=false;};
   const onDown=e=>{down=true;onMove(e);},onUp=()=>{down=false;};
   addEventListener('pointermove',onMove);addEventListener('pointerdown',onDown);addEventListener('pointerup',onUp);
@@ -113,7 +113,7 @@ function mount(el,opts){
     const L=Math.hypot(mag[0],mag[1],mag[2]);
     const near=Math.min(1,Math.max(.25,1.7-.5*L));
     const target=(inside||auto)?near*(down?1.55:1):0;str+=(target-str)*.06;
-    gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uShift,shiftOf()*2*W/H);gl.uniform1f(U.uTime,still?0:t);
+    gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uShift,shiftOf()*2*W/H);gl.uniform1f(U.uShiftY,shiftYOf()*2);gl.uniform1f(U.uTime,still?0:t);
     gl.uniform3f(U.uMag,mag[0],mag[1],mag[2]);gl.uniform1f(U.uStr,str);
     gl.uniform3f(U.uBg,bg[0],bg[1],bg[2]);
     gl.drawArrays(gl.TRIANGLES,0,3);

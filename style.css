@@ -540,3 +540,24 @@ body.ready .dock{transform:translate(-50%,0)}
 #cangussu .mc-grid img,#jrc .mc-grid img,#aiyla .lb-grid img{width:100%;height:auto!important;aspect-ratio:2/3!important;object-fit:cover;margin:0;display:block}
 @media (max-width:800px){#cangussu .mc-grid,#jrc .mc-grid,#aiyla .lb-grid{grid-template-columns:1fr 1fr}}
 #jrc .mc-grid img[src*="mc-07"]{object-position:12% 50%}
+/* glass menu pill */
+.topbar__nav{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38))!important;backdrop-filter:blur(22px) saturate(1.6)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 10px 30px -12px rgba(0,0,0,.35)!important}
+.topbar__nav a{color:#1d1d1f}
+.topbar__nav a:hover{background:rgba(255,255,255,.5);color:#000}
+.topbar__nav a.on{background:#000;color:#fff}
+/* ---------- mobile friendly ---------- */
+@media (max-width:800px){
+  .topbar{padding-left:12px;padding-right:12px}
+  .topbar__avatar{display:none!important}
+  .topbar__logo img{width:72px!important;height:auto}
+  .topbar__nav{margin-left:auto}
+  .hero__copy{top:13%!important;bottom:auto!important}
+  .stage{height:92svh;min-height:600px;max-height:none}
+  .project{padding-top:12vh!important;padding-bottom:10vh!important}
+  .index{padding:8vh 16px 10vh}
+  .manifesto.dark{padding:14vh 6vw}
+  .devices{overflow:hidden}
+  #cangussu .mc-grid img:last-child:nth-child(odd),#aiyla .lb-grid img:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:4/3!important}
+  .other__grid{gap:40px}
+  .links.mono{flex-wrap:wrap;gap:12px}
+}
