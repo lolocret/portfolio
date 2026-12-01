@@ -135,6 +135,20 @@
     });
   }
 
+  /* ---------- YouTube: load player on click ---------- */
+  $$('.yt').forEach(el => {
+    const go = () => {
+      if (el.querySelector('iframe')) return;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0&start=${el.dataset.start || 0}`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true; f.title = el.getAttribute('aria-label');
+      el.append(f); cur.classList.remove('big');
+    };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+
   /* ---------- Scroll-driven ---------- */
   const zooms = $$('.zoom');
   const lineup = $('#lineup'), lineImgs = lineup ? [...lineup.children] : [];
