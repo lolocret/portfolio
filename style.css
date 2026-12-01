@@ -512,5 +512,10 @@ body.ready .dock{transform:translate(-50%,0)}
 .other__card img{aspect-ratio:16/10}
 #lab .trio{max-width:980px;margin-left:auto;margin-right:auto}
 /* hero: ferrofluid canvas replaces the video */
-.stage{background:#a7a7a7}
+.stage{background:#fff}
 .stage__ferro{position:absolute;inset:0;z-index:0}
+/* black menu pill */
+.topbar__nav{background:linear-gradient(180deg,#2a2a2c,#050505)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px -12px rgba(0,0,0,.6)!important}
+.topbar__nav a{color:rgba(255,255,255,.75)}
+.topbar__nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.topbar__nav a.on{background:#fff;color:#000}

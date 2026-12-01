@@ -55,7 +55,7 @@ void main(){
     if(d<.0008){hit=true;break;}
     t+=d*.45;if(t>7.)break;
   }
-  float v=1.-.35*length(uv*vec2(.6,.8));
+  float v=1.; // no vignette: pure background colour
   vec3 bg=uBg*v*mix(.78,1.,smoothstep(0.,.45,md));
   vec3 col=bg;
   if(hit){
