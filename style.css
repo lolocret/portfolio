@@ -521,7 +521,7 @@ body.ready .dock{transform:translate(-50%,0)}
 .topbar__nav a.on{background:#fff;color:#000}
 /* hero: ball left, text right */
 @media (min-width:801px){
-  .stage__ferro{inset:0 46% 0 0}
+
   .hero__copy{left:54vw;right:6vw;max-width:560px}
 }
 /* projects list in black */
