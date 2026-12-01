@@ -455,3 +455,4 @@ body.ready .dock{transform:translate(-50%,0)}
 .iphones{display:flex;justify-content:center;gap:4vw;padding:2vh 0 10vh}
 .iphones .iphone{position:relative;right:auto;bottom:auto;width:min(300px,38vw)}
 .iphone--solo::before{display:none!important}
+.mc-label{margin:8vh 4px 3vh}
