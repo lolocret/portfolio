@@ -388,3 +388,42 @@ body.ready .dock{transform:translate(-50%,0)}
 /* contact bunny video */
 .contact__right video{height:min(82vh,820px);width:auto;max-width:100%;mix-blend-mode:multiply;display:block}
 .demo__video .iphone--solo video{height:100%!important;width:100%!important;max-width:none}
+
+/* ===== Black & white, Apple-clean pass ===== */
+:root{--pink:#86868b}
+#bg,.grain{display:none!important}
+.big em,.contact__title .g,.hero__copy h1 .g{background:none!important;-webkit-text-fill-color:currentColor;color:#86868b!important;animation:none!important}
+.contact__list a::after{color:#86868b}.contact__list a:hover{color:#000}
+.pp-chapters li::before,.demo__steps span{color:#86868b}
+.pp-chapters li:hover{background:#000;color:#fff}
+.index__list:hover a{color:#d2d2d7}
+.yt__play{color:#fff}
+/* dark bands */
+.dark{background:#000;color:#f5f5f7}
+.dark .label,.dark .dim,.dark .lead{color:#86868b}
+.dark .lead b{color:#f5f5f7}
+.dark .title{background:linear-gradient(180deg,#fff 30%,#6e6e73);-webkit-background-clip:text;background-clip:text;color:transparent}
+.manifesto.dark{max-width:none;padding:22vh 6vw}
+.manifesto.dark .big{color:#f5f5f7;max-width:1500px}
+.manifesto.dark .big em{color:#6e6e73!important}
+.project.dark{border-top:0}
+/* facts */
+.facts{padding:0 4px 8vh}
+/* Maison Cangussu */
+.film{position:relative;margin:0 0 1.4vw;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#111}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film__sound{position:absolute;right:22px;bottom:22px}
+.mc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}
+.mc-grid img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.mc-grid .mc-wide{grid-column:span 2;aspect-ratio:auto;height:100%}
+/* Lolacrex HD */
+.lola-hd{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw;align-items:end;padding:4vh 0}
+.lola-hd img{width:100%;max-height:90vh;object-fit:contain;mix-blend-mode:multiply}
+.lineup>*{max-width:32%}
+@media (max-width:800px){.mc-grid{grid-template-columns:1fr 1fr}.mc-grid .mc-wide{grid-column:span 2}.lola-hd{grid-template-columns:1fr}}
+/* photo grid: clean two-column masonry */
+.mc-grid{display:block;columns:2;column-gap:1.4vw}
+.mc-grid img,.mc-grid .mc-wide{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;margin:0 0 1.4vw;break-inside:avoid;grid-column:auto}
+@media (max-width:800px){.mc-grid{columns:1}}
+.contact__kicker{margin:-3vh 0 5vh}
+.contact__right video{height:min(88vh,880px)}

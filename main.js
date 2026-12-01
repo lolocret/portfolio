@@ -106,7 +106,7 @@
   });
 
   /* ---------- Reveal on view ---------- */
-  $$('.project__intro, .cols, .duo, .trio, .stats, .transform, .links, .manifesto .label, .index__head, .manifesto .big, .devices').forEach(el => el.classList.add('rv'));
+  $$('.project__intro, .cols, .duo, .trio, .stats, .transform, .links, .manifesto .label, .index__head, .manifesto .big, .devices, .facts, .film, .mc-grid img, .lola-hd').forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
@@ -148,6 +148,13 @@
     el.addEventListener('click', go);
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
+
+  /* ---------- Maison Cangussu film ---------- */
+  const film = $('#mcFilm'), fs = $('#mcSound');
+  if (film) {
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? film.play().catch(() => {}) : film.pause()), { threshold: .25 }).observe(film);
+    fs.addEventListener('click', () => { film.muted = !film.muted; fs.textContent = film.muted ? 'Sound off' : 'Sound on'; if (film.paused) film.play(); });
+  }
 
   /* ---------- Scroll-driven ---------- */
   const zooms = $$('.zoom');
