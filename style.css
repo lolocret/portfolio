@@ -496,3 +496,14 @@ body.ready .dock{transform:translate(-50%,0)}
   .about-grid{grid-template-columns:1fr}
   .topbar__logo img{width:84px!important}.topbar__avatar img{height:48px!important}
 }
+
+/* other work: compact cards */
+.other__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:2.4vw}
+.other__card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;margin-bottom:16px;border:1px solid #eee}
+.other__card p.mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.other__card h4{font-size:clamp(20px,1.8vw,28px);font-weight:600;letter-spacing:-.02em;margin:0 0 6px}
+.other__card p{margin:0 0 12px;opacity:.7}
+.other__links{display:flex;gap:18px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.other__links a{text-decoration:none;border-bottom:1px solid currentColor}
+.mc-grid:not(.lb-grid){columns:2}
+@media (max-width:800px){.other__grid{grid-template-columns:1fr}}
