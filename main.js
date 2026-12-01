@@ -156,6 +156,15 @@
     fs.addEventListener('click', () => { film.muted = !film.muted; fs.textContent = film.muted ? 'Sound off' : 'Sound on'; if (film.paused) film.play(); });
   }
 
+  /* ---------- Aiyla clips: play in view, sound toggle ---------- */
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
+  $$('#aiyla video').forEach(v => vio.observe(v));
+  const lbMain = $('#lbMain');
+  if (lbMain) {
+    const b = lbMain.parentElement.querySelector('.film__sound');
+    b.addEventListener('click', () => { lbMain.muted = !lbMain.muted; b.textContent = lbMain.muted ? 'Sound off' : 'Sound on'; if (lbMain.paused) lbMain.play(); });
+  }
+
   /* ---------- Scroll-driven ---------- */
   const zooms = $$('.zoom');
   const lineup = $('#lineup'), lineImgs = lineup ? [...lineup.children] : [];
