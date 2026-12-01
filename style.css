@@ -347,3 +347,44 @@ body.ready .dock{transform:translate(-50%,0)}
   .contact__right img{height:60vh}
   .contact__list li{flex-direction:column;gap:6px}
 }
+
+/* ===== Device mockups (MacBook + iPhone) ===== */
+.devices{position:relative;max-width:1180px;margin:2vh auto 12vh;padding:0 6% 0 0}
+.mac__screen{position:relative;background:#0d0d0f;border-radius:18px 18px 4px 4px;padding:2.2% 2.2% 0;box-shadow:0 0 0 1px #2a2a2c,0 50px 100px -40px rgba(0,0,0,.45)}
+.mac__bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#f2f2f4;border-radius:8px 8px 0 0}
+.mac__bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.mac__bar i:nth-child(2){background:#febc2e}.mac__bar i:nth-child(3){background:#28c840}
+.mac__bar span{margin:0 auto;padding:3px 14px;border-radius:6px;background:#e4e4e8;color:#6e6e73;font-size:9px;letter-spacing:.08em;text-transform:none}
+.mac__screen img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+.mac__base{height:18px;margin:0 -7%;background:linear-gradient(180deg,#e9e9ec,#b9b9be 70%,#8e8e93);border-radius:0 0 22px 22px;position:relative;box-shadow:0 30px 40px -20px rgba(0,0,0,.35)}
+.mac__base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:7px;transform:translateX(-50%);background:#a9a9ae;border-radius:0 0 10px 10px}
+.iphone{position:absolute;right:0;bottom:-6%;width:23%;aspect-ratio:9/19.5;padding:2.4%;border-radius:18% / 8.5%;
+  background:linear-gradient(145deg,#3a3a3c,#0b0b0c 40%,#2c2c2e);box-shadow:0 0 0 2px #6b6b70,0 40px 80px -20px rgba(0,0,0,.5)}
+.iphone::before{content:"";position:absolute;left:50%;top:3.6%;width:30%;height:3.2%;transform:translateX(-50%);background:#000;border-radius:999px;z-index:2}
+.iphone__screen{width:100%;height:100%;overflow:hidden;border-radius:14% / 6.6%;background:#fff}
+.iphone__screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ig{padding:0 0 8vh}.ig .stats{margin-bottom:0}
+@media (max-width:800px){.devices{padding:0}.iphone{width:30%;bottom:-10%}}
+
+/* ===== Black chrome buttons ===== */
+.pill,.btn:not(.btn--ghost),.yt__play,.demo__sound{
+  background:linear-gradient(180deg,#5a5a5e 0%,#1c1c1e 38%,#000 52%,#1a1a1c 78%,#4a4a4e 100%)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.22)!important;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(0,0,0,.6),0 10px 22px -8px rgba(0,0,0,.45),0 24px 44px -14px rgba(0,0,0,.25)!important}
+.pill::after,.btn:not(.btn--ghost)::after,.yt__play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .9s var(--ease);pointer-events:none}
+.pill:hover::after,.btn:not(.btn--ghost):hover::after,.yt:hover .yt__play::after{left:130%}
+.btn:not(.btn--ghost):hover{background:linear-gradient(180deg,#5a5a5e 0%,#1c1c1e 38%,#000 52%,#1a1a1c 78%,#4a4a4e 100%)!important}
+
+/* ===== Manifesto: calm reveal, no per-word blur ===== */
+.reveal-words .w{opacity:1!important;filter:none!important;transition:none}
+.big em{animation:none;background:linear-gradient(90deg,#1d1d1f,#8e8e93 45%,#d99d9d);-webkit-background-clip:text;background-clip:text}
+.manifesto .big{opacity:0;transform:translateY(40px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+.manifesto .big.in{opacity:1;transform:none}
+/* RM$ demo inside the CSS iPhone */
+.iphone--solo{position:relative;right:auto;bottom:auto;width:auto;height:min(82vh,800px);aspect-ratio:600/1282;padding:14px;border-radius:56px}
+.iphone--solo::before{display:none}
+.iphone--solo .iphone__screen{border-radius:42px;background:#000}
+.iphone--solo video{width:100%;height:100%;object-fit:cover;display:block;border-radius:0!important;filter:none!important;mix-blend-mode:normal!important}
+/* contact bunny video */
+.contact__right video{height:min(82vh,820px);width:auto;max-width:100%;mix-blend-mode:multiply;display:block}
+.demo__video .iphone--solo video{height:100%!important;width:100%!important;max-width:none}

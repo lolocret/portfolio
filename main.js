@@ -106,7 +106,7 @@
   });
 
   /* ---------- Reveal on view ---------- */
-  $$('.project__intro, .cols, .duo, .trio, .stats, .transform, .links, .manifesto .label, .index__head').forEach(el => el.classList.add('rv'));
+  $$('.project__intro, .cols, .duo, .trio, .stats, .transform, .links, .manifesto .label, .index__head, .manifesto .big, .devices').forEach(el => el.classList.add('rv'));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
