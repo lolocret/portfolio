@@ -939,3 +939,8 @@ body.ready .dock{transform:translate(-50%,0)}
   .yuh-stage{width:min(100%,calc(64vh * 1.3333))!important}
   .shoots__sticky{padding-top:6vh;box-sizing:border-box}
 }
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  .yuh-sticky{grid-template-columns:calc(50vh * 1.3333) clamp(260px,24vw,340px);justify-content:center;gap:clamp(32px,6vw,96px)}
+  .yuh-stage{width:100%!important}
+}
+@media(max-width:800px){.yuh-fig img{max-width:520px;margin:0 auto}.yuh-fc{max-width:520px;margin:0 auto}}
