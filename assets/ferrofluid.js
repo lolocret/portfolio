@@ -94,7 +94,7 @@ function mount(el,opts){
   const U={};['uRes','uTime','uMag','uStr','uBg','uShift','uShiftY'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   const hex=opts.background.replace('#','');const bg=[0,2,4].map(i=>Math.pow(parseInt(hex.substr(i,2),16)/255,2.2));
   let W=1,H=1;
-  const resize=()=>{const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
+  const resize=()=>{const r=el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.25);
     W=Math.max(1,Math.floor(r.width*d));H=Math.max(1,Math.floor(r.height*d));cv.width=W;cv.height=H;gl.viewport(0,0,W,H);};
   const ro=new ResizeObserver(resize);ro.observe(el);resize();
   let mx=0,my=0,inside=false,down=false,auto=true;const mag=[0,.9,.3];let str=0;
@@ -106,7 +106,9 @@ function mount(el,opts){
   addEventListener('pointermove',onMove);addEventListener('pointerdown',onDown);addEventListener('pointerup',onUp);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const t0=performance.now();let raf;
+  let onScreen=true;const io=new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;});io.observe(el);
   const frame=now=>{
+    if(!onScreen||document.hidden){raf=requestAnimationFrame(frame);return;}
     const t=(now-t0)/1000,asp=W/H;
     if(auto){mx=asp*.56*Math.cos(t*.5);my=.44*Math.sin(t*.65);}
     const w=toWorld(mx,my);for(let i=0;i<3;i++)mag[i]+=(w[i]-mag[i])*.09;
@@ -121,7 +123,7 @@ function mount(el,opts){
     raf=requestAnimationFrame(frame);
   };
   raf=requestAnimationFrame(frame);
-  return {destroy(){cancelAnimationFrame(raf);ro.disconnect();removeEventListener('pointermove',onMove);
+  return {destroy(){cancelAnimationFrame(raf);ro.disconnect();io.disconnect();removeEventListener('pointermove',onMove);
     removeEventListener('pointerdown',onDown);removeEventListener('pointerup',onUp);cv.remove();}};
 }
 window.Ferrofluid={mount};

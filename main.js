@@ -238,7 +238,6 @@
       track.style.transform = `translateX(${-k * max}px)`;
     }
 
-    drawBg(t);
     requestAnimationFrame(frame);
   };
   if (lenis) { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
