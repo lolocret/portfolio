@@ -944,3 +944,11 @@ body.ready .dock{transform:translate(-50%,0)}
   .yuh-stage{width:100%!important}
 }
 @media(max-width:800px){.yuh-fig img{max-width:520px;margin:0 auto}.yuh-fc{max-width:520px;margin:0 auto}}
+
+/* tighter pinned stages: no empty band before they pin */
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  .yuh-sticky{top:22vh!important;height:auto!important;padding-top:0!important;align-items:center}
+  .yuh-show{margin-top:clamp(8px,1.5vw,24px)}
+  .shoots__sticky{top:20vh!important;height:auto!important;padding-top:0!important;display:block}
+  .shoots__rail{margin-top:clamp(8px,1.5vw,24px)}
+}

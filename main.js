@@ -235,7 +235,7 @@
     const frame = () => {
       raf = 0; const vh = innerHeight; let busy = false;
       if (show) {
-        const r = show.getBoundingClientRect(), raw = clamp01(-r.top / (r.height - vh));
+        const r = show.getBoundingClientRect(), st = $('.yuh-sticky', show), pt = parseFloat(getComputedStyle(st).top) || 0, sh = st.getBoundingClientRect().height, raw = clamp01((pt - r.top) / Math.max(1, r.height - sh));
         yc += (raw - yc) * 0.14; if (Math.abs(raw - yc) > 0.0015) busy = true; else yc = raw;
         const N = figs.length, pos = yc * (N - 0.0001);
         figs.forEach((f, i) => {
@@ -251,8 +251,9 @@
       }
       if (rail && track) {
         const dist = Math.max(0, track.scrollWidth - innerWidth + 8);
-        rail.style.height = (vh + dist) + 'px';
-        const r = rail.getBoundingClientRect(), raw = clamp01(-r.top / ((r.height - vh) || 1));
+        const sst = $('.shoots__sticky', rail), spt = parseFloat(getComputedStyle(sst).top) || 0, ssh = sst.getBoundingClientRect().height;
+        rail.style.height = (ssh + dist) + 'px';
+        const r = rail.getBoundingClientRect(), raw = clamp01((spt - r.top) / Math.max(1, dist));
         sc += (raw - sc) * 0.14; if (Math.abs(raw - sc) > 0.0015) busy = true; else sc = raw;
         track.style.setProperty('--sx', (-sc * dist).toFixed(1) + 'px');
       }
