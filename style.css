@@ -952,3 +952,7 @@ body.ready .dock{transform:translate(-50%,0)}
   .shoots__sticky{top:20vh!important;height:auto!important;padding-top:0!important;display:block}
   .shoots__rail{margin-top:clamp(8px,1.5vw,24px)}
 }
+/* highlight: keep it inside its own line (no bar above the next line) */
+.rs__intent em{background-position:0 70%!important}
+.rs__main .rs__intent em{background-size:0 .36em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rs__main.hl .rs__intent em{background-size:100% .36em!important}
