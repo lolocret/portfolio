@@ -930,3 +930,7 @@ body.ready .dock{transform:translate(-50%,0)}
 .shoots__sticky .bento__tile--yt{width:calc(68vw * 16 / 9)!important;flex:0 0 auto}
 @media(max-width:800px){.shoots__sticky .bento__tile--yt{width:calc(46vw * 16 / 9)!important}}
 @media(min-width:801px) and (prefers-reduced-motion:no-preference){.shoots__sticky .bento__tile--yt{width:calc(64vh * 16 / 9)!important}}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  .yuh-fig{display:block}
+  .yuh-fig img{width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:contain!important;object-position:center}
+}
