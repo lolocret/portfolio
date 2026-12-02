@@ -624,3 +624,5 @@ body.ready .dock{transform:translate(-50%,0)}
 /* L'Abbeye phone: thinner bezel (padding is relative to the wide container) */
 #abbeye .devices .iphone{padding:.5%!important}
 @media (max-width:800px){#abbeye .devices .iphone{padding:.85%!important}}
+#abbeye .devices .iphone{padding:.35%!important}
+#abbeye .devices .iphone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px #000,0 24px 50px -18px rgba(0,0,0,.4)!important}
