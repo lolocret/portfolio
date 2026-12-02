@@ -263,6 +263,34 @@
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); addEventListener('load', kick); kick();
   })();
 
+
+  /* ---------- Yuh one-pager: magnifier lens (this image only) ---------- */
+  (function () {
+    const img = $('.yuh-fig img[src*="yuh-p4"]'); if (!img) return;
+    if (matchMedia('(pointer: coarse)').matches || innerWidth < 801) return;
+    const cur = $('#cursor');
+    const lens = document.createElement('div'); lens.className = 'yuh-lens'; document.body.append(lens);
+    const R = 120, Z = 2.6, NW = 1076, NH = 1664;
+    lens.style.backgroundImage = 'url(' + img.currentSrc + ')';
+    img.addEventListener('load', () => { lens.style.backgroundImage = 'url(' + img.currentSrc + ')'; });
+    const off = () => { lens.classList.remove('on'); if (cur) cur.style.opacity = ''; };
+    img.addEventListener('mouseleave', off);
+    img.addEventListener('mousemove', e => {
+      const fig = img.closest('.yuh-fig');
+      if (parseFloat(fig.style.opacity || 1) < 0.85) { off(); return; }
+      const r = img.getBoundingClientRect(), ar = NW / NH;
+      let w = r.width, h = r.height, ox = 0, oy = 0;
+      if (w / h > ar) { w = h * ar; ox = (r.width - w) / 2; } else { h = w / ar; oy = (r.height - h) / 2; }
+      const x = e.clientX - r.left - ox, y = e.clientY - r.top - oy;
+      if (x < 0 || y < 0 || x > w || y > h) { off(); return; }
+      lens.style.width = lens.style.height = R * 2 + 'px';
+      lens.style.left = e.clientX - R + 'px'; lens.style.top = e.clientY - R + 'px';
+      lens.style.backgroundSize = (w * Z) + 'px ' + (h * Z) + 'px';
+      lens.style.backgroundPosition = (R - x * Z) + 'px ' + (R - y * Z) + 'px';
+      lens.classList.add('on'); if (cur) cur.style.opacity = '0';
+    });
+  })();
+
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
