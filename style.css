@@ -596,3 +596,7 @@ body.ready .dock{transform:translate(-50%,0)}
 /* RM$ demo: phone and sound button centred together */
 .demo__video{display:flex;flex-direction:column;align-items:center}
 .demo__video .demo__sound{position:static;margin:22px auto 0}
+/* L'Abbeye devices: smaller */
+#abbeye .devices{max-width:860px;margin-bottom:9vh}
+#abbeye .devices .iphone{width:19%;right:1%}
+@media (max-width:800px){#abbeye .devices{max-width:100%}#abbeye .devices .iphone{width:26%;right:2%}}
