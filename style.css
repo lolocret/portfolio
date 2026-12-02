@@ -708,3 +708,5 @@ body.ready .dock{transform:translate(-50%,0)}
 @media(max-width:800px){#aiyla .lb-grid{grid-template-columns:1fr 1fr}}
 
 #aiyla .yt{box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}
+
+#aiyla .yt{margin-top:clamp(28px,4vw,56px)}
