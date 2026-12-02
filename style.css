@@ -973,3 +973,5 @@ body.ready .dock{transform:translate(-50%,0)}
 .lightbox.on img{transform:none}
 .lightbox__x{position:absolute;top:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);padding:10px 16px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .lb-open .cursor{z-index:400}
+.lightbox{cursor:none}
+.lightbox__x{cursor:none}

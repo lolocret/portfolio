@@ -267,13 +267,15 @@
   /* ---------- Yuh one-pager: click to view large ---------- */
   (function () {
     const img = $('.yuh-fig img[src*="yuh-p4"]'); if (!img) return;
-    img.setAttribute('data-cursor', 'OPEN'); img.style.cursor = 'zoom-in';
+    img.style.cursor = 'none';
+    const bind = (el, label) => { el.addEventListener('mouseenter', () => { cur.classList.add('big'); curL.textContent = label; }); el.addEventListener('mouseleave', () => cur.classList.remove('big')); };
+    bind(img, 'ZOOM');
     const box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Yuh for You one-pager');
-    box.innerHTML = '<button class="lightbox__x mono" type="button" aria-label="Close">Close ✕</button><img alt="Yuh for You one-pager, full size" data-cursor="CLOSE">';
+    box.innerHTML = '<button class="lightbox__x mono" type="button" aria-label="Close">Close ✕</button><img alt="Yuh for You one-pager, full size">';
     document.body.append(box);
-    const big = box.querySelector('img');
-    const close = () => { box.classList.remove('on'); document.documentElement.classList.remove('lb-open'); };
-    const open = () => { big.src = img.currentSrc || img.src; box.classList.add('on'); document.documentElement.classList.add('lb-open'); };
+    const big = box.querySelector('img'); bind(box, 'CLOSE');
+    const close = () => { box.classList.remove('on'); document.documentElement.classList.remove('lb-open'); cur.classList.remove('big'); };
+    const open = () => { big.src = img.currentSrc || img.src; box.classList.add('on'); document.documentElement.classList.add('lb-open'); curL.textContent = 'CLOSE'; cur.classList.add('big'); };
     img.addEventListener('click', () => {
       const fig = img.closest('.yuh-fig');
       if (fig && parseFloat(fig.style.opacity || 1) < 0.85) return;
