@@ -731,3 +731,44 @@ body.ready .dock{transform:translate(-50%,0)}
   .shoots .other__card p:not(.mono){margin-bottom:8px}
 }
 @media(min-width:801px){.shoots .other__grid{max-width:760px}.shoots .other__card img{aspect-ratio:1/1}}
+
+/* shoots v2: Cangussu feature + two compact rows */
+.shoots .shoot-feature{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,3vw,48px);margin-top:2.6em;align-items:center}
+.shoots .shoot-feature .film{margin:0;aspect-ratio:16/10;box-shadow:none}
+.shoot-feature__side h4,.shoot-mini h4{margin:0 0 .4em;font-size:clamp(20px,1.8vw,28px);font-weight:600;letter-spacing:-.02em}
+.shoot-feature__side p,.shoot-mini p{margin:0 0 .8em;font-size:14px;line-height:1.5;color:#515154}
+.shoot-feature__side p.mono,.shoot-mini p.mono{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#86868b;margin-bottom:.5em}
+.shoot-feature__imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:1.2em}
+.shoot-feature__imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.shoot-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,64px);padding-top:clamp(24px,3vw,40px);border-top:1px solid rgba(0,0,0,.12)}
+.shoot-mini{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
+.shoot-mini img{width:120px;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:12px;display:block}
+.shoot-mini h4{font-size:clamp(16px,1.3vw,20px)}
+@media(max-width:800px){
+  .shoots .shoot-feature{grid-template-columns:1fr;gap:20px}
+  .shoot-row{grid-template-columns:1fr;gap:24px}
+  .shoot-mini{grid-template-columns:96px 1fr}.shoot-mini img{width:96px}
+}
+
+/* alternating white / black project screens */
+.project.dark{background:#000;color:#f5f5f7;border-top:0}
+.project.dark .links .tools{color:#86868b}
+.project.dark .btn{background:#f5f5f7;color:#000;box-shadow:none}
+.project.dark .demo__steps,.project.dark .demo__steps li{color:#d1d1d6;border-color:rgba(255,255,255,.14)}
+.project.dark .demo__steps span{color:#86868b}
+.project.dark .cols p,.project.dark .facts p{color:#d1d1d6}
+.dark .rs{border-top-color:rgba(255,255,255,.18)}
+.dark .rs__intent{color:#f5f5f7}
+.dark .rs__intent em{background-image:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22))}
+.dark .rs__prob,.dark .rs__ideas i{color:#a1a1a6}
+.dark .rs__prob b,.dark .rs__ideas b{color:#fff}
+.dark .rs__ideas{border-top-color:#f5f5f7}
+.dark .rs__ideas li+li{border-left-color:rgba(255,255,255,.16)}
+.dark .rs__k,.dark .research-tag,.dark .rs__ideas span{color:#86868b}
+.dark .rs__ideas li:hover span{color:#fff}
+.project.dark .phones__track img,.project.dark .trio img{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+/* Cangussu: smaller, less important */
+@media(min-width:801px){
+  .shoots .shoot-feature{grid-template-columns:minmax(0,440px) 1fr;align-items:start}
+  .shoot-feature__imgs{max-width:300px}
+}

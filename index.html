@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=82">
+<link rel="stylesheet" href="style.css?v=84">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
     <li><a href="#lab" data-img="assets/research-2.jpg?v=2"><span>04</span><b>CREATIVE RESEARCH</b><i>Research · Watch</i><em>↗</em></a></li>
     <li><a href="#pixel" data-img="assets/pixel-1.jpg"><span>05</span><b>PIXELPRINCESS</b><i>E-commerce · Co-created</i><em>↗</em></a></li>
     <li><a href="#glass" data-img="assets/prev-glass.jpg"><span>06</span><b>HOUSE OF GLASS</b><i>Immersive web · Digital privacy</i><em>↗</em></a></li>
-    <li><a href="#elios" data-img="assets/elios-1.jpg"><span>07</span><b>ELIOS</b><i>Interactive story</i><em>↗</em></a></li>
+    <li><a href="#elios" data-img="assets/elios-c1.jpg"><span>07</span><b>ELIOS</b><i>Interactive story</i><em>↗</em></a></li>
     <li><a href="#shoots" data-img="assets/mc1-012.jpg"><span>08</span><b>SHOOTS</b><i>Model · Cangussu · JRC · Aiyla</i><em>↗</em></a></li>
   </ol>
   <div class="index__preview" id="indexPreview"><img alt=""></div>
@@ -98,7 +98,7 @@
 </section>
 
 <!-- RM$ -->
-<section class="project" id="rms">
+<section class="project dark" id="rms">
   <div class="project__intro">
     <p class="label mono">[ 02 ] Digital retail · Built in one week</p>
     <h3 class="title">RM$ SUPPLY DROP</h3>
@@ -147,7 +147,7 @@
 </section>
 
 <!-- LAB -->
-<section class="project" id="lab">
+<section class="project dark" id="lab">
   <div class="project__intro">
     <p class="label mono">[ 04 ] Creative research · Lab</p>
     <h3 class="title">CREATIVE<br>RESEARCH</h3>
@@ -180,7 +180,7 @@
   <div class="links mono"><span class="tools">Tools, WordPress</span><a class="btn" href="https://www.youtube.com/watch?v=Hn0yG39R410" target="_blank" rel="noopener" data-cursor="OPEN">Watch the video ↗</a></div>
 </section>
 
-<section class="project" id="glass">
+<section class="project dark" id="glass">
   <div class="project__intro">
     <p class="label mono">[ 06 ] Immersive web · Digital privacy</p>
     <h3 class="title">HOUSE OF<br>GLASS</h3>
@@ -196,32 +196,33 @@
     <h3 class="title">ELIOS</h3>
     <p class="lead">An interactive narrative where users <b>shape the story through their choices</b>. Built as a mirror of the user's own perceptions and emotions, with branching paths, animation and pacing designed for immersion.</p>
   </div>
-  <div class="trio"><img src="assets/elios-1.jpg" alt="Elios" loading="lazy"><img src="assets/elios-2.jpg" alt="Elios" loading="lazy"><img src="assets/elios-3.jpg" alt="Elios" loading="lazy"></div>
+  <div class="trio"><img src="assets/elios-c1.jpg" alt="Elios" loading="lazy"><img src="assets/elios-c2.jpg" alt="Elios" loading="lazy"><img src="assets/elios-c3.jpg" alt="Elios" loading="lazy"></div>
   <div class="links mono"><span class="tools">Tools, Vue.js · Laravel · JavaScript · Tailwind CSS</span><a class="btn" href="https://www.youtube.com/watch?v=qmxGg1ngnOQ" target="_blank" rel="noopener" data-cursor="OPEN">Watch the video ↗</a><a class="btn" href="https://github.com/lolocret/Elios" target="_blank" rel="noopener" data-cursor="OPEN">GitHub ↗</a></div>
 </section>
 
 <section class="project shoots" id="shoots">
   <p class="label mono">[ 08 ] Shoots · Model</p>
   <p class="shoots__lead">Alongside my design work, I model and take part in shoots. It is also what first drew me to fashion.</p>
-  <div class="other__grid">
-    <article class="other__card">
-      <img src="assets/mc1-012.jpg" alt="Maison Cangussu SS24 campaign" loading="lazy">
-      <p class="mono dim">SS24 campaign · Model</p>
+  <article class="shoot-feature">
+    <div class="film shoot-feature__film">
+      <video id="mcFilm" src="assets/mc-film.mp4?v=3" poster="assets/mc-film.jpg" muted loop playsinline preload="metadata" aria-label="Maison Cangussu SS24 film"></video>
+      <button class="demo__sound mono film__sound" id="mcSound" type="button" data-cursor="SOUND" aria-label="Sound off"><span class="snd-txt">Sound off</span><svg class="snd-ico snd-ico--off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><svg class="snd-ico snd-ico--on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg></button>
+    </div>
+    <div class="shoot-feature__side">
+      <p class="mono dim">SS24 campaign · Model &amp; creative input</p>
       <h4>Maison Cangussu</h4>
-      <p>Eco-responsible label from Lausanne. I modelled and suggested shots and poses.</p>
-    </article>
-    <article class="other__card">
+      <p>SS24 campaign for an eco-responsible label from Lausanne. I modelled, with ideas for shots and poses.</p>
+      <div class="shoot-feature__imgs"><img src="assets/mc1-002.jpg" alt="Maison Cangussu SS24" loading="lazy"><img src="assets/mc1-014-crop.jpg" alt="Maison Cangussu SS24" loading="lazy"></div>
+    </div>
+  </article>
+  <div class="shoot-row">
+    <article class="shoot-mini">
       <img src="assets/mc-01.jpg" alt="Joel Raphael Campbell, ECAL shoot" loading="lazy">
-      <p class="mono dim">ECAL · Model</p>
-      <h4>Joel Raphael Campbell</h4>
-      <p>Editorial shoot for the designer, photographed by Emanuele Delpozzo.</p>
+      <div><p class="mono dim">ECAL · Model</p><h4>Joel Raphael Campbell</h4><p>Editorial shoot for the designer, photographed by Emanuele Delpozzo.</p></div>
     </article>
-    <article class="other__card">
+    <article class="shoot-mini">
       <img src="assets/lbp-06.jpg" alt="Aiyla, Lost and Bleeding, on set" loading="lazy">
-      <p class="mono dim">Music video · Outfit selection &amp; model</p>
-      <h4>Aiyla, Lost and Bleeding</h4>
-      <p>Music video for Aiyla's pop single. I helped choose the outfits and was a model.</p>
-      <div class="other__links mono"><a href="https://www.youtube.com/watch?v=oDfV4HeGXKI" target="_blank" rel="noopener">Video ↗</a></div>
+      <div><p class="mono dim">Music video · Outfit selection &amp; model</p><h4>Aiyla, Lost and Bleeding</h4><p>Music video for Aiyla's pop single. I helped choose the outfits and was a model.</p><div class="other__links mono"><a href="https://www.youtube.com/watch?v=oDfV4HeGXKI" target="_blank" rel="noopener">Video ↗</a></div></div>
     </article>
   </div>
 </section>
