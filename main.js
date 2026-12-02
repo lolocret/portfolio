@@ -136,6 +136,33 @@
   }), { threshold: .2 });
   rsEls.forEach(el => rio.observe(el));
 
+
+  /* ---------- Motion for the sections after RM$ (marierohana) ---------- */
+  (function () {
+    const secs = ['#lolacrex', '#lab', '#pixel', '#glass', '#elios', '#shoots'];
+    const txt = [], imgs = [], par = [];
+    secs.forEach(sel => {
+      const sec = $(sel); if (!sec) return;
+      $$('.title', sec).forEach(el => txt.push(el));
+      $$('.lead, .links, .shoots__lead, .shoot-feature__side > p, .shoot-feature__side > h4, .shoot-mini > p, .shoot-mini > h4', sec).forEach(el => txt.push(el));
+      $$('.trio, .duo, .shoot-feature__imgs, .shoot-mini__imgs', sec).forEach(g => $$('img', g).forEach((im, i) => { im.style.setProperty('--ad', i * 120 + 'ms'); imgs.push(im); }));
+      $$('.shoot-feature__film', sec).forEach(el => imgs.push(el));
+      $$('.trio img', sec).forEach((im, i) => { if (sec.id !== 'lolacrex') par.push([im, [0.05, 0.1, 0.05][i % 3]]); });
+    });
+    txt.forEach(el => el.classList.add('a-in'));
+    imgs.forEach(el => el.classList.add('a-img'));
+    par.forEach(([el]) => el.classList.add('a-par'));
+    const aio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); aio.unobserve(e.target); } }), { threshold: .15 });
+    [...txt, ...imgs].forEach(el => aio.observe(el));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 800) return;
+    let tick = false;
+    const upd = () => { tick = false; const vh = innerHeight;
+      par.forEach(([el, k]) => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+        el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -k).toFixed(1) + 'px'); }); };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  })();
+
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
