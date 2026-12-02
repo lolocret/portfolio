@@ -965,3 +965,11 @@ body.ready .dock{transform:translate(-50%,0)}
 .yuh-lens{position:fixed;z-index:160;border-radius:50%;pointer-events:none;background-repeat:no-repeat;background-color:#fff;box-shadow:0 18px 50px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08),inset 0 0 0 3px rgba(255,255,255,.7);opacity:0;transform:scale(.8);transition:opacity .25s var(--ease),transform .3s var(--ease)}
 .yuh-lens.on{opacity:1;transform:none}
 .yuh-fig img[src*="yuh-p4"]{cursor:none}
+
+/* one-pager lightbox */
+.lightbox{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(12,12,14,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease);cursor:zoom-out}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-height:92vh;max-width:92vw;width:auto;height:auto;border-radius:10px;box-shadow:0 40px 120px -20px rgba(0,0,0,.6);transform:scale(.94);transition:transform .5s var(--ease)}
+.lightbox.on img{transform:none}
+.lightbox__x{position:absolute;top:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);padding:10px 16px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.lb-open .cursor{z-index:400}
