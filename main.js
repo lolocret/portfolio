@@ -127,6 +127,15 @@
   }), { threshold: 0.15 });
   $$('.rv').forEach(el => io.observe(el));
 
+
+  /* ---------- Creative research: light staggered reveal ---------- */
+  const rsEls = $$('.rs > *, .rs__ideas li');
+  rsEls.forEach((el, i) => { el.classList.add('rs-rv'); el.style.setProperty('--d', (el.closest('.rs__ideas') ? $$('.rs__ideas li').indexOf(el) * 90 : 0) + 'ms'); });
+  const rio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+  }), { threshold: .2 });
+  rsEls.forEach(el => rio.observe(el));
+
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
