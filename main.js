@@ -224,6 +224,44 @@
     addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   })();
 
+
+  /* ---------- Yuh pinned showcase + Shoots horizontal gallery ---------- */
+  (function () {
+    const ok = innerWidth > 800 && !matchMedia('(prefers-reduced-motion: reduce)').matches; if (!ok) return;
+    const show = $('#yuhShow'), figs = show ? $$('.yuh-fig', show) : [], caps = show ? $$('.yuh-cap', show) : [], bars = show ? $$('.yuh-bars i', show) : [];
+    const rail = $('#shootsRail'), track = rail && $('.bento', rail);
+    let raf = 0, yc = 0, sc = 0;
+    const clamp01 = v => Math.min(1, Math.max(0, v));
+    const frame = () => {
+      raf = 0; const vh = innerHeight; let busy = false;
+      if (show) {
+        const r = show.getBoundingClientRect(), raw = clamp01(-r.top / (r.height - vh));
+        yc += (raw - yc) * 0.14; if (Math.abs(raw - yc) > 0.0015) busy = true; else yc = raw;
+        const N = figs.length, pos = yc * (N - 0.0001);
+        figs.forEach((f, i) => {
+          const e = i === 0 ? 1 : clamp01((pos - i + 0.5) / 0.5), c = clamp01((pos - (i + 1) + 0.5) / 0.5);
+          const ee = 1 - Math.pow(1 - e, 3);
+          f.style.transform = 'translateY(' + ((1 - ee) * 78).toFixed(2) + '%) scale(' + (1 - 0.06 * c).toFixed(4) + ')';
+          f.style.filter = c > 0.01 ? 'brightness(' + (1 - 0.4 * c).toFixed(3) + ')' : 'none';
+          f.style.zIndex = i + 1; f.style.opacity = i === 0 ? 1 : Math.min(1, e * 2).toFixed(3);
+        });
+        const idx = Math.min(N - 1, Math.floor(pos + 0.12));
+        caps.forEach((c, i) => c.classList.toggle('on', i === idx));
+        bars.forEach((b, i) => b.style.setProperty('--f', clamp01(pos - i).toFixed(3)));
+      }
+      if (rail && track) {
+        const dist = Math.max(0, track.scrollWidth - innerWidth + 8);
+        rail.style.height = (vh + dist) + 'px';
+        const r = rail.getBoundingClientRect(), raw = clamp01(-r.top / ((r.height - vh) || 1));
+        sc += (raw - sc) * 0.14; if (Math.abs(raw - sc) > 0.0015) busy = true; else sc = raw;
+        track.style.setProperty('--sx', (-sc * dist).toFixed(1) + 'px');
+      }
+      if (busy) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); addEventListener('load', kick); kick();
+  })();
+
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
