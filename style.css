@@ -934,3 +934,8 @@ body.ready .dock{transform:translate(-50%,0)}
   .yuh-fig{display:block}
   .yuh-fig img{width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:contain!important;object-position:center}
 }
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  .yuh-sticky{padding-top:9vh;height:100vh;box-sizing:border-box}
+  .yuh-stage{width:min(100%,calc(64vh * 1.3333))!important}
+  .shoots__sticky{padding-top:6vh;box-sizing:border-box}
+}
