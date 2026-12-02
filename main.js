@@ -137,30 +137,56 @@
   rsEls.forEach(el => rio.observe(el));
 
 
-  /* ---------- Motion for the sections after RM$ (marierohana) ---------- */
+  /* ---------- After Lolacrex: scroll-scrubbed motion (Apple style) ---------- */
   (function () {
-    const secs = ['#lolacrex', '#lab', '#yuh', '#pixel', '#glass', '#elios', '#shoots'];
-    const txt = [], imgs = [], par = [];
+    const secs = ['#lab', '#yuh', '#pixel', '#glass', '#elios', '#shoots'];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desk = innerWidth >= 800 && !reduce;
+    const items = [];
+    const add = (el, kind, extra) => { if (el) items.push({ el, kind, cur: 0, ...extra }); };
     secs.forEach(sel => {
       const sec = $(sel); if (!sec) return;
-      $$('.title', sec).forEach(el => txt.push(el));
-      $$('.lead, .links, .shoots__lead, .shoot-feature__side > p, .shoot-feature__side > h4, .shoot-mini > p, .shoot-mini > h4', sec).forEach(el => txt.push(el));
-      $$('.trio, .duo, .shoot-feature__imgs, .shoot-mini__imgs', sec).forEach(g => $$('img', g).forEach((im, i) => { im.style.setProperty('--ad', i * 120 + 'ms'); imgs.push(im); }));
-      $$('.shoot-feature__film', sec).forEach(el => imgs.push(el));
-      $$('.trio img', sec).forEach((im, i) => { if (sec.id !== 'lolacrex') par.push([im, [0.05, 0.1, 0.05][i % 3]]); });
+      $$('.title, .shoots__title', sec).forEach(el => add(el, 'title'));
+      $$('.lead, .shoots__lead, .links, .label, .rs > *, .rs__ideas li', sec).forEach(el => add(el, 'text'));
+      $$('.trio', sec).forEach(g => $$('img', g).forEach((im, i, all) => add(im, 'img', { dir: i - (all.length - 1) / 2, k: [0.05, 0.1, 0.05][i % 3] })));
+      $$('.rs__avatars figure', sec).forEach((el, i, all) => add(el, 'img', { dir: i - (all.length - 1) / 2, k: 0.06 }));
     });
-    txt.forEach(el => el.classList.add('a-in'));
-    imgs.forEach(el => el.classList.add('a-img'));
-    par.forEach(([el]) => el.classList.add('a-par'));
-    const aio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); aio.unobserve(e.target); } }), { threshold: .15 });
-    [...txt, ...imgs].forEach(el => aio.observe(el));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth < 800) return;
-    let tick = false;
-    const upd = () => { tick = false; const vh = innerHeight;
-      par.forEach(([el, k]) => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
-        el.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -k).toFixed(1) + 'px'); }); };
-    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
+    if (!desk) { /* simple reveal on touch / reduced motion */
+      items.forEach(it => it.el.classList.add(it.kind === 'img' ? 'a-img' : 'a-in'));
+      const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }), { threshold: .15 });
+      items.forEach(it => o.observe(it.el));
+      return;
+    }
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    let raf = 0;
+    const frame = () => {
+      raf = 0; const vh = innerHeight; let busy = false;
+      items.forEach(it => {
+        const r = it.el.getBoundingClientRect();
+        if (r.top > vh * 1.2 && it.cur < 0.001) return;
+        if (r.bottom < -vh * 0.5 && it.cur > 0.999) return;
+        const from = it.kind === 'img' ? 1.0 : 0.96, to = it.kind === 'img' ? 0.5 : 0.72;
+        const raw = Math.min(1, Math.max(0, (from * vh - r.top) / ((from - to) * vh)));
+        it.cur += (raw - it.cur) * 0.14; if (Math.abs(raw - it.cur) > 0.002) busy = true; else it.cur = raw;
+        const p = ease(it.cur), q = 1 - p;
+        const st = it.el.style;
+        let py = 0;
+        if (it.kind === 'img') { py = ((r.top + r.height / 2) - vh / 2) * -it.k;
+          st.scale = (0.86 + 0.14 * p).toFixed(4);
+          st.translate = ((it.dir || 0) * 70 * q).toFixed(1) + 'px ' + (60 * q + py).toFixed(1) + 'px';
+          st.opacity = Math.min(1, p * 1.6).toFixed(3);
+          st.filter = q > 0.02 ? 'blur(' + (q * 10).toFixed(1) + 'px)' : 'none';
+        } else if (it.kind === 'title') {
+          st.scale = (1.06 - 0.06 * p).toFixed(4); st.translate = '0 ' + (50 * q).toFixed(1) + 'px';
+          st.opacity = Math.min(1, p * 1.5).toFixed(3); st.filter = q > 0.02 ? 'blur(' + (q * 12).toFixed(1) + 'px)' : 'none';
+        } else {
+          st.translate = '0 ' + (34 * q).toFixed(1) + 'px'; st.opacity = p.toFixed(3);
+        }
+      });
+      if (busy) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   })();
 
 
@@ -177,6 +203,14 @@
         const m = t.querySelector('img,video'); if (!m) return;
         m.style.setProperty('--iy', (((r.top + r.height / 2) - vh / 2) * -0.04).toFixed(1) + 'px'); }); };
     addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  })();
+
+  /* research avatars follow the gaze (cursor) */
+  (function () {
+    const figs = $$('.rs__avatars figure'); if (!figs.length || matchMedia('(pointer: coarse)').matches) return;
+    addEventListener('pointermove', e => figs.forEach(f => { const r = f.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      const im = f.querySelector('img'); im.style.setProperty('--ry', (dx * 22).toFixed(1) + 'deg'); im.style.setProperty('--rx', (-dy * 14).toFixed(1) + 'deg'); }), { passive: true });
   })();
 
   /* counters */
