@@ -163,6 +163,22 @@
     upd();
   })();
 
+
+  /* ---------- Shoots bento: staggered reveal + inner parallax ---------- */
+  (function () {
+    const tiles = $$('.bento__tile'); if (!tiles.length) return;
+    tiles.forEach((t, i) => t.style.setProperty('--bd', i * 90 + 'ms'));
+    const bio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); bio.unobserve(e.target); } }), { threshold: .12 });
+    tiles.forEach(t => bio.observe(t));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tk = false;
+    const upd = () => { tk = false; const vh = innerHeight;
+      tiles.forEach(t => { const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+        const m = t.querySelector('img,video'); if (!m) return;
+        m.style.setProperty('--iy', (((r.top + r.height / 2) - vh / 2) * -0.04).toFixed(1) + 'px'); }); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+  })();
+
   /* counters */
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
