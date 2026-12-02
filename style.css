@@ -710,3 +710,24 @@ body.ready .dock{transform:translate(-50%,0)}
 #aiyla .yt{box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}
 
 #aiyla .yt{margin-top:clamp(28px,4vw,56px)}
+
+/* shoots: small, secondary */
+.shoots{padding-top:clamp(40px,6vw,90px)}
+.shoots__lead{max-width:640px;margin:1.2em 0 0;font-size:clamp(16px,1.35vw,20px);line-height:1.5;color:#515154}
+.shoots .other__grid{max-width:900px;margin-top:2.4em;gap:clamp(16px,2vw,28px)}
+.shoots .other__card img{aspect-ratio:4/5;object-fit:cover;object-position:top}
+.shoots .other__card h4{font-size:clamp(16px,1.3vw,20px)}
+.shoots .other__card p:not(.mono){font-size:14px;line-height:1.45}
+
+.shoots .other__grid{max-width:none}
+.shoots .other__card img{aspect-ratio:1/1;object-position:center 20%}
+@media(max-width:800px){
+  .shoots .other__grid{grid-template-columns:1fr;gap:22px}
+  .shoots .other__card{display:grid;grid-template-columns:96px 1fr;column-gap:16px;align-items:start}
+  .shoots .other__card img{grid-row:1/5;width:96px;height:96px;margin:0;border-radius:12px}
+  .shoots .other__card>*:not(img){grid-column:2}
+  .shoots .other__card p.mono{font-size:10px;margin-bottom:4px}
+  .shoots .other__card h4{margin-bottom:4px}
+  .shoots .other__card p:not(.mono){margin-bottom:8px}
+}
+@media(min-width:801px){.shoots .other__grid{max-width:760px}.shoots .other__card img{aspect-ratio:1/1}}
