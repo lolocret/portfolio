@@ -139,7 +139,7 @@
 
   /* ---------- Motion for the sections after RM$ (marierohana) ---------- */
   (function () {
-    const secs = ['#lolacrex', '#lab', '#pixel', '#glass', '#elios', '#shoots'];
+    const secs = ['#lolacrex', '#lab', '#yuh', '#pixel', '#glass', '#elios', '#shoots'];
     const txt = [], imgs = [], par = [];
     secs.forEach(sel => {
       const sec = $(sel); if (!sec) return;
