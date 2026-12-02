@@ -271,7 +271,7 @@
     const bind = (el, label) => { el.addEventListener('mouseenter', () => { cur.classList.add('big'); curL.textContent = label; }); el.addEventListener('mouseleave', () => cur.classList.remove('big')); };
     bind(img, 'ZOOM');
     const box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Yuh for You one-pager');
-    box.innerHTML = '<button class="lightbox__x mono" type="button" aria-label="Close">Close ✕</button><img alt="Yuh for You one-pager, full size">';
+    box.innerHTML = '<img alt="Yuh for You one-pager, full size">';
     document.body.append(box);
     const big = box.querySelector('img'); bind(box, 'CLOSE');
     const close = () => { box.classList.remove('on'); document.documentElement.classList.remove('lb-open'); cur.classList.remove('big'); };
