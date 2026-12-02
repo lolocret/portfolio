@@ -243,7 +243,7 @@
           const ee = 1 - Math.pow(1 - e, 3);
           f.style.transform = 'translateY(' + ((1 - ee) * 78).toFixed(2) + '%) scale(' + (1 - 0.06 * c).toFixed(4) + ')';
           f.style.filter = c > 0.01 ? 'brightness(' + (1 - 0.4 * c).toFixed(3) + ')' : 'none';
-          f.style.zIndex = i + 1; f.style.opacity = ((i === 0 ? 1 : Math.min(1, e * 2)) * (1 - c)).toFixed(3);
+          f.style.zIndex = i + 1; const op = ((i === 0 ? 1 : Math.min(1, e * 2)) * (1 - c)); f.style.opacity = op.toFixed(3); f.style.pointerEvents = op < 0.85 ? 'none' : 'auto';
         });
         const idx = Math.min(N - 1, Math.floor(pos + 0.12));
         caps.forEach((c, i) => c.classList.toggle('on', i === idx));
@@ -269,7 +269,7 @@
     const img = $('.yuh-fig img[src*="yuh-p4"]'); if (!img) return;
     img.style.cursor = 'none';
     const bind = (el, label) => { el.addEventListener('mouseenter', () => { cur.classList.add('big'); curL.textContent = label; }); el.addEventListener('mouseleave', () => cur.classList.remove('big')); };
-    bind(img, 'ZOOM');
+    bind(img, 'ZOOM'); addEventListener('scroll', () => { const f = img.closest('.yuh-fig'); if (f && f.style.pointerEvents === 'none') cur.classList.remove('big'); }, { passive: true });
     const box = document.createElement('div'); box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Yuh for You one-pager');
     box.innerHTML = '<img alt="Yuh for You one-pager, full size">';
     document.body.append(box);
