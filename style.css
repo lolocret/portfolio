@@ -695,3 +695,16 @@ body.ready .dock{transform:translate(-50%,0)}
 .rs__ideas li:hover b{transform:translateX(6px)}
 .rs__ideas li:hover span{color:#111}
 @media(prefers-reduced-motion:reduce){.rs-rv{opacity:1;transform:none}.rs__intent em{background-size:100% .38em}}
+
+/* Aiyla: click-to-play video, tidier spacing */
+.film__play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;transition:transform .35s var(--ease),opacity .35s}
+.film__play:hover{transform:scale(1.1)}
+.film.playing .film__play{opacity:0;pointer-events:none}
+#aiyla .film{box-shadow:none;margin-bottom:0;cursor:pointer}
+#aiyla .lb-grid{grid-template-columns:repeat(4,1fr)}
+#aiyla .mc-label{margin:clamp(48px,7vw,96px) 4px clamp(16px,2vw,28px)}
+#aiyla .credits{margin-top:clamp(32px,4vw,56px);margin-bottom:0}
+#aiyla{padding-bottom:clamp(48px,7vw,96px)}
+@media(max-width:800px){#aiyla .lb-grid{grid-template-columns:1fr 1fr}}
+
+#aiyla .yt{box-shadow:0 10px 30px -14px rgba(0,0,0,.25)}

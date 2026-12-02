@@ -181,12 +181,20 @@
   }
 
   /* ---------- Aiyla clips: play in view, sound toggle ---------- */
-  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
-  $$('#aiyla video').forEach(v => vio.observe(v));
   const lbMain = $('#lbMain');
   if (lbMain) {
-    const b = lbMain.parentElement.querySelector('.film__sound');
-    b.addEventListener('click', () => { lbMain.muted = !lbMain.muted; setSnd(b, lbMain.muted); if (lbMain.paused) lbMain.play(); });
+    /* click to play: never autoplays */
+    const wrap = lbMain.parentElement, b = wrap.querySelector('.film__sound');
+    const pb = document.createElement('button');
+    pb.type = 'button'; pb.className = 'film__play'; pb.setAttribute('aria-label', 'Play video'); pb.dataset.cursor = 'PLAY';
+    pb.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+    wrap.appendChild(pb);
+    const toggle = () => { lbMain.paused ? lbMain.play().catch(() => {}) : lbMain.pause(); };
+    pb.addEventListener('click', toggle); lbMain.addEventListener('click', toggle);
+    lbMain.addEventListener('play', () => wrap.classList.add('playing'));
+    lbMain.addEventListener('pause', () => wrap.classList.remove('playing'));
+    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !lbMain.paused) lbMain.pause(); }), { threshold: .1 }).observe(lbMain);
+    b.addEventListener('click', () => { lbMain.muted = !lbMain.muted; setSnd(b, lbMain.muted); });
   }
 
   /* ---------- Scroll-driven ---------- */
