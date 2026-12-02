@@ -128,13 +128,7 @@
   $$('.rv').forEach(el => io.observe(el));
 
 
-  /* ---------- Creative research: light staggered reveal ---------- */
-  const rsEls = $$('.rs > *, .rs__ideas li');
-  rsEls.forEach((el, i) => { el.classList.add('rs-rv'); el.style.setProperty('--d', (el.closest('.rs__ideas') ? $$('.rs__ideas li').indexOf(el) * 90 : 0) + 'ms'); });
-  const rio = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
-  }), { threshold: .2 });
-  rsEls.forEach(el => rio.observe(el));
+
 
 
   /* ---------- After Lolacrex: scroll-scrubbed motion (Apple style) ---------- */
@@ -147,9 +141,8 @@
     secs.forEach(sel => {
       const sec = $(sel); if (!sec) return;
       $$('.title, .shoots__title', sec).forEach(el => add(el, 'title'));
-      $$('.lead, .shoots__lead, .links, .label, .rs > *, .rs__ideas li', sec).forEach(el => add(el, 'text'));
+      $$('.lead, .shoots__lead, .links, .label, .rs > *, .rs__ideas li', sec).filter(el => !el.classList.contains('rs__main')).forEach(el => add(el, 'text'));
       $$('.trio', sec).forEach(g => $$('img', g).forEach((im, i, all) => add(im, 'img', { dir: i - (all.length - 1) / 2, k: [0.05, 0.1, 0.05][i % 3] })));
-      $$('.rs__avatars figure', sec).forEach((el, i, all) => add(el, 'img', { dir: i - (all.length - 1) / 2, k: 0.06 }));
     });
     if (!desk) { /* simple reveal on touch / reduced motion */
       items.forEach(it => it.el.classList.add(it.kind === 'img' ? 'a-img' : 'a-in'));
@@ -205,12 +198,30 @@
     addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
   })();
 
-  /* research avatars follow the gaze (cursor) */
+
+
+  /* ---------- Creative research: pinned, scroll-scrubbed words (Apple style) ---------- */
   (function () {
-    const figs = $$('.rs__avatars figure'); if (!figs.length || matchMedia('(pointer: coarse)').matches) return;
-    addEventListener('pointermove', e => figs.forEach(f => { const r = f.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-      const im = f.querySelector('img'); im.style.setProperty('--ry', (dx * 22).toFixed(1) + 'deg'); im.style.setProperty('--rx', (-dy * 14).toFixed(1) + 'deg'); }), { passive: true });
+    const main = $('.rs__main'); if (!main) return;
+    const pin = $('.rs__pin', main), em = $('.rs__intent em', main);
+    const targets = $$('.rs__intent, .rs__prob', main);
+    targets.forEach(el => { const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { f.append(w); return; } const s = document.createElement('span'); s.className = 'rw'; s.textContent = w; f.append(s); });
+        n.replaceWith(f); } else walk(n); }); walk(el); });
+    const ws = $$('.rw', main), n = ws.length;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ws.forEach(w => w.style.opacity = 1); main.classList.add('hl'); return; }
+    let cur = 0, raf = 0;
+    const frame = () => {
+      raf = 0; const vh = innerHeight, r = main.getBoundingClientRect(), ph = pin.getBoundingClientRect().height;
+      const raw = Math.min(1, Math.max(0, (0.8 * vh - r.top) / Math.max(1, r.height - ph + 0.5 * vh)));
+      cur += (raw - cur) * 0.16; const busy = Math.abs(raw - cur) > 0.0015; if (!busy) cur = raw;
+      ws.forEach((w, i) => { const wp = Math.min(0.14, Math.max(0, cur * 1.14 - i / n)) / 0.14; w.style.opacity = (0.16 + 0.84 * wp).toFixed(3); });
+      main.classList.toggle('hl', cur > 0.45);
+      if (busy) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   })();
 
   /* counters */

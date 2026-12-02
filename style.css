@@ -845,3 +845,15 @@ body.ready .dock{transform:translate(-50%,0)}
 
 #yuh .trio{grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,18px)}
 #yuh .trio img{transform:none!important;border-radius:clamp(14px,1.6vw,24px)}
+
+/* research: pinned words */
+.rs__pin{position:relative}
+.rs__intent .rw,.rs__prob .rw{transition:none;opacity:.16}
+.rs__main .rs__intent em{background-size:0 .38em}
+.rs__main.hl .rs__intent em{background-size:100% .38em}
+@media(min-width:801px){
+  .rs__main{height:200vh}
+  .rs__pin{position:sticky;top:19vh}
+  .rs>.rs__side:first-child{position:sticky;top:calc(19vh + .7em);align-self:start}
+}
+@media(max-width:800px){.rs__pin .rs__prob{margin-top:1.2em}}
