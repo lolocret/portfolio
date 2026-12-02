@@ -605,3 +605,22 @@ body.ready .dock{transform:translate(-50%,0)}
   #abbeye .devices .iphone{width:27%;right:3%;bottom:0}
   .mac__base{margin:0!important}
 }
+/* sound button: icon only (mobile), text + icon hidden state */
+.snd-ico{display:none}
+.demo__sound .snd-ico--on{display:none!important}
+.demo__sound.is-on .snd-ico--off{display:none!important}
+@media (max-width:800px){
+  .demo__sound{width:46px;height:46px;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:50%!important}
+  .demo__sound .snd-txt{display:none}
+  .demo__sound .snd-ico--off{display:block}
+  .demo__sound.is-on .snd-ico--on{display:block!important}
+  .film .film__sound{right:14px;bottom:14px}
+}
+@media (max-width:800px){
+  .phones__track img{box-shadow:0 0 0 6px #1c1c1e,0 0 0 7px #3a3a3c,0 10px 24px rgba(0,0,0,.12)!important}
+  .phones{padding:12px 16px 28px}
+  .contact__right img,.contact__right video{height:auto!important;max-height:58vh;width:auto;max-width:100%;margin:0 auto;display:block}
+}
+/* L'Abbeye phone: thinner bezel (padding is relative to the wide container) */
+#abbeye .devices .iphone{padding:.5%!important}
+@media (max-width:800px){#abbeye .devices .iphone{padding:.85%!important}}

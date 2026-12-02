@@ -102,6 +102,8 @@
   });
   const words = $$('.reveal-words').map(el => ({ el, ws: $$('.w', el) }));
 
+  const setSnd = (btn, muted) => { btn.classList.toggle('is-on', !muted); btn.setAttribute('aria-label', muted ? 'Sound off' : 'Sound on'); const t = btn.querySelector('.snd-txt'); if (t) t.textContent = muted ? 'Sound off' : 'Sound on'; };
+
   /* ---------- Mobile menu ---------- */
   const burger = $('.topbar__burger'), topbar = $('.topbar');
   if (burger) {
@@ -140,7 +142,7 @@
   const demo = $('#rmsDemo'), snd = $('#rmsSound'), steps = $$('.demo__steps li');
   if (demo) {
     new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? demo.play().catch(() => {}) : demo.pause()), { threshold: .3 }).observe(demo);
-    snd.addEventListener('click', () => { demo.muted = !demo.muted; snd.textContent = demo.muted ? 'Sound off' : 'Sound on'; snd.classList.toggle('on', !demo.muted); if (demo.paused) demo.play(); });
+    snd.addEventListener('click', () => { demo.muted = !demo.muted; setSnd(snd, demo.muted); if (demo.paused) demo.play(); });
     demo.addEventListener('timeupdate', () => {
       const t = demo.currentTime, marks = [0, 2.5, 5, 8.5, 13.5, 18.5];
       let k = 0; marks.forEach((m, i) => { if (t >= m) k = i; });
@@ -166,7 +168,7 @@
   const film = $('#mcFilm'), fs = $('#mcSound');
   if (film) {
     new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? film.play().catch(() => {}) : film.pause()), { threshold: .25 }).observe(film);
-    fs.addEventListener('click', () => { film.muted = !film.muted; fs.textContent = film.muted ? 'Sound off' : 'Sound on'; if (film.paused) film.play(); });
+    fs.addEventListener('click', () => { film.muted = !film.muted; setSnd(fs, film.muted); if (film.paused) film.play(); });
   }
 
   /* ---------- Aiyla clips: play in view, sound toggle ---------- */
@@ -175,7 +177,7 @@
   const lbMain = $('#lbMain');
   if (lbMain) {
     const b = lbMain.parentElement.querySelector('.film__sound');
-    b.addEventListener('click', () => { lbMain.muted = !lbMain.muted; b.textContent = lbMain.muted ? 'Sound off' : 'Sound on'; if (lbMain.paused) lbMain.play(); });
+    b.addEventListener('click', () => { lbMain.muted = !lbMain.muted; setSnd(b, lbMain.muted); if (lbMain.paused) lbMain.play(); });
   }
 
   /* ---------- Scroll-driven ---------- */
