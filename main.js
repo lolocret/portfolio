@@ -239,11 +239,11 @@
         yc += (raw - yc) * 0.14; if (Math.abs(raw - yc) > 0.0015) busy = true; else yc = raw;
         const N = figs.length, pos = yc * (N - 0.0001);
         figs.forEach((f, i) => {
-          const e = i === 0 ? 1 : clamp01((pos - i + 0.5) / 0.5), c = clamp01((pos - (i + 1) + 0.5) / 0.5);
+          const e = i === 0 ? 1 : clamp01((pos - i + 0.5) / 0.5), c = i === N - 1 ? 0 : clamp01((pos - (i + 1) + 0.5) / 0.5);
           const ee = 1 - Math.pow(1 - e, 3);
           f.style.transform = 'translateY(' + ((1 - ee) * 78).toFixed(2) + '%) scale(' + (1 - 0.06 * c).toFixed(4) + ')';
           f.style.filter = c > 0.01 ? 'brightness(' + (1 - 0.4 * c).toFixed(3) + ')' : 'none';
-          f.style.zIndex = i + 1; f.style.opacity = i === 0 ? 1 : Math.min(1, e * 2).toFixed(3);
+          f.style.zIndex = i + 1; f.style.opacity = ((i === 0 ? 1 : Math.min(1, e * 2)) * (1 - c)).toFixed(3);
         });
         const idx = Math.min(N - 1, Math.floor(pos + 0.12));
         caps.forEach((c, i) => c.classList.toggle('on', i === idx));

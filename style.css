@@ -956,3 +956,6 @@ body.ready .dock{transform:translate(-50%,0)}
 .rs__intent em{background-position:0 70%!important}
 .rs__main .rs__intent em{background-size:0 .36em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rs__main.hl .rs__intent em{background-size:100% .36em!important}
+/* one-pager: portrait page, shown as is (no box) */
+.yuh-fig:has(img[src*="yuh-p4"]){background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+.yuh-fig img[src*="yuh-p4"]{border-radius:6px!important;box-shadow:none!important;filter:drop-shadow(0 18px 36px rgba(0,0,0,.16))}
