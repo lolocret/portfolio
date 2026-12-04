@@ -975,3 +975,7 @@ body.ready .dock{transform:translate(-50%,0)}
 .lb-open .cursor{z-index:400}
 .lightbox{cursor:none}
 .lightbox__x{cursor:none}
+/* RM$ steps on black: dim until the video reaches them, then light up */
+.project.dark .demo__steps li{color:#59595e;transition:color .5s}
+.project.dark .demo__steps li.on{color:#f5f5f7}
+.project.dark .demo__steps li span{color:#86868b}
