@@ -979,3 +979,12 @@ body.ready .dock{transform:translate(-50%,0)}
 .project.dark .demo__steps li{color:#59595e;transition:color .5s}
 .project.dark .demo__steps li.on{color:#f5f5f7}
 .project.dark .demo__steps li span{color:#86868b}
+
+/* ===== iPad / tablet widths: stage above, caption below (no horizontal overflow) ===== */
+@media(min-width:801px) and (max-width:1100px) and (prefers-reduced-motion:no-preference){
+  .yuh-sticky{grid-template-columns:minmax(0,1fr)!important;justify-items:center;align-content:start;gap:clamp(14px,2.4vh,26px)!important;top:13vh!important}
+  .yuh-stage{width:min(100%,calc(46vh * 1.3333))!important}
+  .yuh-side{width:min(100%,calc(46vh * 1.3333));text-align:left}
+  .yuh-caps{min-height:150px}
+  .yuh-cap b{font-size:clamp(24px,3.4vw,32px)}
+}
