@@ -123,6 +123,7 @@ img{display:block;max-width:100%}
 .btn:hover{transform:scale(1.05);background:var(--pink)}
 .btn--ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
 .btn--ghost:hover{background:rgba(0,0,0,.05)}
+.btn--sm{padding:9px 16px;font-size:.85em}
 
 /* lolacrex lineup */
 .lineup{display:flex;justify-content:center;align-items:flex-end;gap:2vw;padding:6vh 0;min-height:70vh;position:relative}
